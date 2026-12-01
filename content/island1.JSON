@@ -1,0 +1,107 @@
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-1",
+  "islandTitle": "Foundations Island — The Lost Purpose",
+  "language": "en",
+  "milestone": "M1",
+  "status": "draft",
+  "notesForTeam": "P4 educational and narrative content only. Fields such as storyContext and examples are optional presentation material; P1/P2/P3 determine how they are displayed. No game mechanics or code are specified here.",
+  "lessons": [
+    {
+      "id": "LESSON-01",
+      "chapterId": "intro",
+      "title": "Clue 1: The Missing Purpose",
+      "order": 1,
+      "learningObjectiveIds": ["LO-01"],
+      "estimatedReadingMinutes": 2,
+      "storyContext": {
+        "location": "The Archive of Lost Records",
+        "discovery": "A damaged record describes a game used in emergency training. Its purpose field has been erased.",
+        "archivistIntro": "This record tells us how the game looks, but not why it was made. Look for its purpose — not its points or special effects.",
+        "archivistOutro": "So the missing detail isn't how entertaining the game is. It's what the player is meant to gain. Keep that in mind when we examine the records."
+      },
+      "body": "A Serious Game is intended to be a game that entertains while also pursuing at least one additional goal. That extra purpose is called its characterizing goal. The goal might involve learning, training or improving health. To identify it, ask: What should the player learn, practice or experience beyond having fun? Visual effects, scores and rewards might support the game, but they do not tell us what its characterizing goal is.",
+      "originalExample": {
+        "title": "The Emergency Training Record",
+        "description": "A fictional simulation asks learners to choose safe actions during an evacuation. It includes a timer and sound effects, but its training purpose is to practice appropriate evacuation decisions.",
+        "pointToNotice": "The training outcome is the characterizing goal; the timer and sound effects are design features."
+      },
+      "keyTakeaways": [
+        "A Serious Game combines a game experience with at least one additional purpose.",
+        "The additional purpose is called the characterizing goal.",
+        "Recognize the intended learner outcome, rather than confusing it with rewards or visual features."
+      ],
+      "preparesForChallenges": ["SG-001", "SG-002"],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Definition of Serious Games; characterizing goals"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Page reference checked when drafting; P4 human review and team approval pending."
+      }
+    },
+    {
+      "id": "LESSON-02",
+      "chapterId": "intro",
+      "title": "Clue 2: Three Misleading Labels",
+      "order": 2,
+      "learningObjectiveIds": ["LO-02"],
+      "estimatedReadingMinutes": 2,
+      "storyContext": {
+        "location": "The Hall of Misfiled Games",
+        "discovery": "Three archive drawers are labeled Serious Game, Gamification and Serious Gaming — but their contents have been mixed up.",
+        "archivistIntro": "Three names. Three different ideas. Whoever scrambled these records knew how easily they get confused.",
+        "archivistOutro": "The difference is not how many badges you can collect. It's whether there is a game, why it was designed, and how it is being used."
+      },
+      "body": "A Serious Game is created with an additional purpose beyond entertainment, such as education or health. Gamification means bringing game elements — for example, points or badges — into an activity that is not necessarily a game. Serious Gaming means using a game originally made for entertainment in a serious context. When classifying an example, ask: Was it designed as a purposeful game, were game elements added to an ordinary task, or was an existing entertainment game reused for learning or another serious purpose?",
+      "originalExamples": [
+        {
+          "label": "Serious Game",
+          "description": "A fictional training game is designed from the start to help staff practice emergency decisions."
+        },
+        {
+          "label": "Gamification",
+          "description": "A library gives reading badges for completing ordinary reading tasks; the reading activity has not become a complete game."
+        },
+        {
+          "label": "Serious Gaming",
+          "description": "A teacher uses a commercially released adventure game as material for a classroom discussion about historical architecture."
+        }
+      ],
+      "keyTakeaways": [
+        "Serious Game: a game intentionally created with a characterizing goal.",
+        "Gamification: game elements added to a non-game context.",
+        "Serious Gaming: an entertainment game used in a serious context."
+      ],
+      "preparesForChallenges": ["SG-003", "SG-004", "SG-005"],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 12,
+          "topic": "Gamification and game elements in non-game contexts"
+        },
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 25,
+          "topic": "Terminology: entertainment game, Serious Game, gamification and Serious Gaming"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Pages 12 and 25 checked when drafting; P4 human review and team approval pending."
+      }
+    }
+  ]
+}
