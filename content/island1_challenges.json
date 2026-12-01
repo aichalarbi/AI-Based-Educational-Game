@@ -1,4 +1,5 @@
-   {
+
+{
   "datasetVersion": "0.4.0-draft",
   "islandId": "island-1",
   "islandTitle": "Foundations Island — The Lost Purpose",
@@ -94,7 +95,39 @@
           "file": "01_Introduction_Serious_Games.pdf",
           "pdfPage": 11,
           "topic": "Characterizing goals; learning and other serious purposes"
-                            "id": "c",
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Draft created with AI assistance; P4 educational review and team approval pending."
+      },
+      "milestone": "M1",
+      "storySceneId": "STORY-04",
+      "lessonId": "LESSON-01"
+    },
+    {
+      "id": "SG-003",
+      "chapterId": "intro",
+      "conceptId": "LO-02",
+      "activityType": "knowledge_check",
+      "difficulty": "medium",
+      "title": "Game or gamification?",
+      "prompt": "A university library adds points and badges when students complete ordinary reading tasks, but it does not create a full game. Which term best describes this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gamification"
+        },
+        {
+          "id": "b",
+          "text": "Serious Gaming"
+        },
+        {
+          "id": "c",
           "text": "A game engine"
         },
         {
