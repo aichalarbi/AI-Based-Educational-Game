@@ -1,0 +1,53 @@
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-1",
+  "status": "draft",
+  "notesForTeam": "P4 answer rubrics only. Keep solutions out of student-facing question payloads; P3 evaluates answers and selects feedback. Publication/reuse requires review.",
+  "rubrics": [
+    {
+      "challengeId": "SG-001",
+      "correctOptionId": "b",
+      "feedbackCorrect": "Correct. According to the lecture, Serious Games combine entertainment with at least one additional goal, called a characterizing goal.",
+      "feedbackIncorrect": "Game elements, realism, or use in schools do not define a Serious Game. Look for an intended goal beyond entertainment.",
+      "misconceptionCode": "SG_PURPOSE",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-002",
+      "correctOptionId": "c",
+      "feedbackCorrect": "Correct. Practicing evacuation decisions is an intended training outcome beyond entertainment. The scenario is an original application of the lecture definition.",
+      "feedbackIncorrect": "A characterizing goal describes the benefit the game is designed to provide, such as learning or training. Audio, downloads, and badges are not themselves the training outcome.",
+      "misconceptionCode": "GOAL_VS_FEATURE",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-003",
+      "correctOptionId": "a",
+      "feedbackCorrect": "Gamification uses game-design elements in a non-game setting; the result does not necessarily become a full game.",
+      "feedbackIncorrect": "The presence of points and badges alone does not mean that an application is a complete game.",
+      "misconceptionCode": "GAMIFICATION_CONFUSION",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-004",
+      "correctOptionId": "b",
+      "feedbackCorrect": "Correct. The lecture calls the use of entertainment games for a serious context Serious Gaming; its example involves historical accuracy and architecture.",
+      "feedbackIncorrect": "The game was originally created for entertainment and is now reused for a learning purpose. The lecture names this use Serious Gaming.",
+      "misconceptionCode": "SERIOUS_GAMING_CONFUSION",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-005",
+      "correctOptionId": "c",
+      "feedbackCorrect": "Correct. The serious training purpose was part of the game design itself, meeting the lecture definition of a Serious Game.",
+      "feedbackIncorrect": "Decide whether the serious goal shaped the original game design or whether someone is reusing an existing entertainment game for education.",
+      "misconceptionCode": "PURPOSE_VS_USE",
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
