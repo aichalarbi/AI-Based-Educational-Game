@@ -1,0 +1,112 @@
+          "speaker": "The Archivist",
+          "text": "Before we sort the records, we need to know whether a game was designed for a serious purpose, a normal activity gained game elements, or an entertainment game was reused elsewhere."
+        }
+      ],
+      "lessonId": "LESSON-02",
+      "narrativePurpose": "Introduce the existing terminology lesson."
+    },
+    {
+      "id": "STORY-07",
+      "title": "The Badge Case",
+      "kind": "challenge_context",
+      "location": "Reading Ledger Display",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "A library rewards ordinary reading tasks with badges. What should this record be labeled?"
+        }
+      ],
+      "challengeId": "SG-003",
+      "onCorrect": "The reading ledger slides into the correct drawer.",
+      "onIncorrect": "The badge is real, but is the underlying activity a complete game?",
+      "narrativePurpose": "Classify gamification using an original case."
+    },
+    {
+      "id": "STORY-08",
+      "title": "The Repurposed Adventure",
+      "kind": "challenge_context",
+      "location": "History Exhibit",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "A teacher brings an existing adventure game into a history lesson. The game was not designed for that lesson. Which term fits?"
+        }
+      ],
+      "challengeId": "SG-004",
+      "onCorrect": "The history record settles into place. A second evidence fragment appears.",
+      "onIncorrect": "Check when the educational purpose entered the picture: during development, or later use?",
+      "narrativePurpose": "Classify serious gaming using an original case."
+    },
+    {
+      "id": "STORY-09",
+      "title": "The Final Missing File",
+      "kind": "challenge_context",
+      "location": "The First Gate",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "One file remains. It describes a game built specifically to teach laboratory safety."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the design purpose matters more than whether the experience feels playful."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "That's our final test. Name what it is."
+        }
+      ],
+      "challengeId": "SG-005",
+      "onCorrect": "The missing file is restored. A fragment of the Atlas of Play is revealed.",
+      "onIncorrect": "Ask whether this is a purpose-built game or an existing game used in a new setting.",
+      "narrativePurpose": "Apply the distinctions learned across the two lessons."
+    },
+    {
+      "id": "STORY-10",
+      "title": "The Atlas Fragment",
+      "kind": "ending",
+      "location": "First Gate and Broken Bridge",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "We found the missing purposes. The archive was never missing its games—it was missing the reasons behind them."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "And the bridge?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "There's a path again. But look at the Atlas: every erased record carries the same mark."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Where does it lead?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Design Island. Whoever is behind this has left us another question to solve."
+        }
+      ],
+      "narrativePurpose": "Close the first mystery and set up the next topic without promising a technical unlocking system."
+    }
+  ],
+  "review": {
+    "storyReviewed": false,
+    "educationalReferencesVerified": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Creative dialogue is original. P4 to review educational framing against introductory lecture; team to confirm presentation needs and agreed scene field names."
+  },
+  "educationalSourceContext": [
+    {
+      "file": "01_Introduction_Serious_Games.pdf",
+      "pdfPages": [
+        11,
+        12,
+        25
+      ],
+      "usedFor": "Learning concepts and topic alignment only; no slide text or figures reproduced."
+    }
+  ]
+}
