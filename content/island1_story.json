@@ -1,4 +1,100 @@
+{
+  "datasetVersion": "0.5.0-draft",
+  "islandId": "island-1",
+  "islandTitle": "Foundations Island — The Lost Purpose",
+  "missionTitle": "The Missing Records",
+  "language": "en",
+  "milestone": "M1",
+  "contentOwner": "P4 — Content Engineering & Evaluation",
+  "status": "draft",
+  "originalStory": true,
+  "authorNote": "Narrative-only content: dialogue, original mystery framing and story reactions. No UI, scoring, progress, backend or navigation implementation. Educational explanations are in island1_lessons.json; scoring rubrics belong in a separate file. A teammate decides how any scene is presented.",
+  "premise": "The bridges linking the Knowledge Islands are vanishing. On Foundations Island, game records have lost their purpose descriptions. Restoring those meanings reveals the first fragment of the Atlas of Play and a clue pointing toward Design Island.",
+  "characters": [
+    {
+      "id": "archivist",
+      "name": "The Archivist",
+      "role": "Keeper of the Archive of Lost Records",
+      "voice": "Inquisitive, dry-witted, observant; brief, purposeful lines, neither childish nor theatrical."
+    },
+    {
+      "id": "traveler",
+      "name": "The Traveler",
+      "role": "Learner and investigator",
+      "voice": "Curious and thoughtful; asks questions that help introduce the lesson."
+    }
+  ],
+  "narrativeObjects": [
+    {
+      "id": "record",
+      "label": "Damaged game records",
+      "meaning": "The missing description of why a game was developed"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence fragments",
+      "meaning": "Narrative signs that the learner has understood a concept; no required inventory mechanic"
+    },
+    {
+      "id": "atlas",
+      "label": "Atlas of Play fragment",
+      "meaning": "End-of-island story reward; visual implementation optional"
+    },
+    {
+      "id": "bridge",
+      "label": "Vanishing bridge",
+      "meaning": "Motivation for moving toward the next topic; unlocking behavior not defined here"
+    }
+  ],
+  "learningObjectiveIds": [
+    "LO-01",
+    "LO-02"
+  ],
+  "scenes": [
+    {
+      "id": "STORY-01",
+      "title": "Arrival: The Silent Bridge",
+      "kind": "opening",
+      "location": "Foundations Island — The Archive Entrance",
+      "dialogue": [
+        {
           "speaker": "The Archivist",
+          "text": "You made it across. That's unusual. The bridges have been disappearing one by one."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "What happened to them?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "I was hoping you could tell me. The archive is intact, but its records have lost something important: why these games were created."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "If we recover the missing purposes, we may find out who—or what—is erasing the routes."
+        }
+      ],
+      "narrativePurpose": "Introduce the mystery and frame the idea of purpose without teaching the full definition."
+    },
+    {
+      "id": "STORY-02",
+      "title": "Clue 1: A Record Without a Purpose",
+      "kind": "lesson_context",
+      "location": "Archive of Lost Records",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "Here is our first damaged record. There are scores, visuals and sound effects—but the purpose field is blank."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Should we look for what the player is supposed to achieve?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Start with the difference between playing for entertainment and playing toward another goal."
+        }
+"speaker": "The Archivist",
           "text": "Before we sort the records, we need to know whether a game was designed for a serious purpose, a normal activity gained game elements, or an entertainment game was reused elsewhere."
         }
       ],
