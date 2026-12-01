@@ -1,3 +1,4 @@
+
 {
   "datasetVersion": "0.5.0-draft",
   "islandId": "island-1",
@@ -94,7 +95,71 @@
           "speaker": "The Archivist",
           "text": "Exactly. Start with the difference between playing for entertainment and playing toward another goal."
         }
-"speaker": "The Archivist",
+      ],
+      "lessonId": "LESSON-01",
+      "narrativePurpose": "Set up the existing Serious Game definition lesson."
+    },
+    {
+      "id": "STORY-03",
+      "title": "Record One: The Defining Detail",
+      "kind": "challenge_context",
+      "location": "Record Cabinet A",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "This record looks like an ordinary game. What detail would reveal that it serves a serious purpose?"
+        }
+      ],
+      "challengeId": "SG-001",
+      "onCorrect": "The record sharpens into focus. One missing line is restored.",
+      "onIncorrect": "The record remains blurred. Think about the goal beyond entertainment.",
+      "narrativePurpose": "Frame the basic definition check."
+    },
+    {
+      "id": "STORY-04",
+      "title": "Record Two: The Emergency Log",
+      "kind": "challenge_context",
+      "location": "Emergency Training Exhibit",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "This one contains flashing lights, a timer and a training scenario. Which part tells us what the learner should actually practice?"
+        }
+      ],
+      "challengeId": "SG-002",
+      "onCorrect": "The emergency log reveals its original training objective. The first evidence fragment is complete.",
+      "onIncorrect": "A siren sounds, then fades. Don't mistake presentation features for the intended learning outcome.",
+      "narrativePurpose": "Apply the concept of characterizing goal to an original emergency-training scenario."
+    },
+    {
+      "id": "STORY-05",
+      "title": "Clue 2: The Misfiled Hall",
+      "kind": "transition",
+      "location": "Hall of Misfiled Games",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "These records have three labels. Are they all the same kind of game?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "That's what makes this strange. The names are similar, but the differences matter."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Someone has shuffled the labels: Serious Game, Gamification and Serious Gaming. Let's put them back where they belong."
+        }
+      ],
+      "narrativePurpose": "Raise the next question without replacing the terminology lesson."
+    },
+    {
+      "id": "STORY-06",
+      "title": "Clue 2: Three Misleading Labels",
+      "kind": "lesson_context",
+      "location": "Hall of Misfiled Games",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
           "text": "Before we sort the records, we need to know whether a game was designed for a serious purpose, a normal activity gained game elements, or an entertainment game was reused elsewhere."
         }
       ],
