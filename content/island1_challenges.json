@@ -1,0 +1,119 @@
+          "id": "c",
+          "text": "A game engine"
+        },
+        {
+          "id": "d",
+          "text": "A standalone Serious Game"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 12,
+          "topic": "Gamification: game elements in non-game contexts"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Draft created with AI assistance; P4 educational review and team approval pending."
+      },
+      "milestone": "M1",
+      "storySceneId": "STORY-07",
+      "lessonId": "LESSON-02"
+    },
+    {
+      "id": "SG-004",
+      "chapterId": "intro",
+      "conceptId": "LO-02",
+      "activityType": "knowledge_check",
+      "difficulty": "medium",
+      "title": "Using an entertainment game in class",
+      "prompt": "A history teacher uses a game originally made for entertainment to discuss whether its buildings are historically accurate. What does the lecture call this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Developing a new Serious Game"
+        },
+        {
+          "id": "b",
+          "text": "Serious Gaming"
+        },
+        {
+          "id": "c",
+          "text": "Gamification of a non-game task"
+        },
+        {
+          "id": "d",
+          "text": "User-centered design"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 25,
+          "topic": "Terminology: serious gaming versus serious game"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Draft created with AI assistance; P4 educational review and team approval pending."
+      },
+      "milestone": "M1",
+      "storySceneId": "STORY-08",
+      "lessonId": "LESSON-02"
+    },
+    {
+      "id": "SG-005",
+      "chapterId": "intro",
+      "conceptId": "LO-02",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Classify a purpose-built learning game",
+      "prompt": "A team designs a complete interactive laboratory-safety game from the beginning to teach safer decisions, while also making its missions engaging. Which classification fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gamification only, because the game has missions"
+        },
+        {
+          "id": "b",
+          "text": "An entertainment-only game, because players can enjoy it"
+        },
+        {
+          "id": "c",
+          "text": "A Serious Game, because it was designed with a training goal beyond entertainment"
+        },
+        {
+          "id": "d",
+          "text": "Serious Gaming, because an existing entertainment game is being reused"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Serious Games definition"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Draft created with AI assistance; P4 educational review and team approval pending."
+      },
+      "milestone": "M1",
+      "storySceneId": "STORY-09",
+      "lessonId": "LESSON-02"
+    }
+  ]
+}
