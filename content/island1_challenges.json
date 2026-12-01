@@ -1,4 +1,100 @@
+   {
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-1",
+  "islandTitle": "Foundations Island — The Lost Purpose",
+  "missionTitle": "The Missing Records",
+  "language": "en",
+  "milestone": "M1",
+  "status": "draft",
+  "notesForTeam": "P4 educational challenges only. Story scenes and lessons link by ID. Frontend and scoring implementation belong to P1/P2/P3; all review flags remain draft.",
+  "learningObjectives": [
+    {
+      "id": "LO-01",
+      "description": "Identify Serious Games and their characterizing goals."
+    },
+    {
+      "id": "LO-02",
+      "description": "Distinguish Serious Games, gamification and serious gaming."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "SG-001",
+      "chapterId": "intro",
+      "conceptId": "LO-01",
+      "activityType": "knowledge_check",
+      "difficulty": "easy",
+      "title": "Identify the defining goal",
+      "prompt": "Which statement best explains what distinguishes a Serious Game from a game designed only for entertainment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must contain points, badges and levels."
+        },
+        {
+          "id": "b",
+          "text": "It aims to entertain while also pursuing at least one additional characterizing goal."
+        },
+        {
           "id": "c",
+          "text": "It must simulate the real world instead of using fictional settings."
+        },
+        {
+          "id": "d",
+          "text": "It can only be used to teach students in schools."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Serious Games definition and characterizing goals"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Draft created with AI assistance; P4 educational review and team approval pending."
+      },
+      "milestone": "M1",
+      "storySceneId": "STORY-03",
+      "lessonId": "LESSON-01"
+    },
+    {
+      "id": "SG-002",
+      "chapterId": "intro",
+      "conceptId": "LO-01",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Set a meaningful training goal",
+      "prompt": "A team is creating a fire-safety training game. Which option is a characterizing goal rather than an aesthetic, popularity, or reward-system objective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a realistic emergency atmosphere using lighting and sound."
+        },
+        {
+          "id": "b",
+          "text": "Reach as many downloads as possible during the first month."
+        },
+        {
+          "id": "c",
+          "text": "Enable players to practice choosing appropriate evacuation actions."
+        },
+        {
+          "id": "d",
+          "text": "Award a collectible badge after each completed mission."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Characterizing goals; learning and other serious purposes"
+                            "id": "c",
           "text": "A game engine"
         },
         {
