@@ -19,8 +19,8 @@ export interface LearningIsland {
 export const islands: LearningIsland[] = [
   {
     id: 1,
-    title: 'The Beginning',
-    description: 'Discover the world of Serious Games.',
+    title: 'Foundations Island - The Lost Purpose',
+    description: 'Restore the lost purposes behind the games in the Archive of Lost Records.',
     icon: '🌱',
     status: 'available',
     position: 'left',
