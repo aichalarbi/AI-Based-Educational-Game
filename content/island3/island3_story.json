@@ -1,0 +1,392 @@
+
+{
+  "datasetVersion": "0.5.0-draft",
+  "islandId": "island-3",
+  "islandTitle": "User Island — The Forgotten Player",
+  "missionTitle": "The Hall of Forgotten Portraits",
+  "language": "en",
+  "milestone": "M2",
+  "contentOwner": "P4 — Content Engineering & Evaluation",
+  "status": "draft",
+  "originalStory": true,
+  "authorNote": "Original narrative content only. Scenes reference educational lessons and challenges by ID. Frontend, navigation, scoring and progression are handled by other team members.",
+  "premise": "After discovering the second Atlas fragment, the Traveler and the Archivist arrive on User Island. Every game record in its Hall of Portraits appears complete, but information about the intended players has been erased. By investigating user research, personas, Serious Game quality and user testing, they must recover the missing connection between the games and the people they were meant to help.",
+  "characters": [
+    {
+      "id": "archivist",
+      "name": "The Archivist",
+      "role": "Guide and investigator",
+      "voice": "Intelligent, observant, slightly mysterious and occasionally dry-witted."
+    },
+    {
+      "id": "traveler",
+      "name": "The Traveler",
+      "role": "Learner and investigator",
+      "voice": "Curious, thoughtful and determined to uncover the mystery."
+    }
+  ],
+  "narrativeObjects": [
+    {
+      "id": "portrait_hall",
+      "label": "The Hall of Forgotten Portraits",
+      "meaning": "Represents the importance of recognizing the people for whom a game is designed."
+    },
+    {
+      "id": "research_files",
+      "label": "The Lost Research Files",
+      "meaning": "Represent user research and the process of understanding target audiences."
+    },
+    {
+      "id": "missing_persona",
+      "label": "The Forgotten Persona",
+      "meaning": "Represents research-informed user characteristics, goals and needs."
+    },
+    {
+      "id": "balance_chamber",
+      "label": "The Chamber of Balance",
+      "meaning": "Represents the relationship between the game part and serious part of a Serious Game."
+    },
+    {
+      "id": "prototype_record",
+      "label": "The Untested Prototype",
+      "meaning": "Represents the importance of testing designs with their intended users."
+    },
+    {
+      "id": "atlas_fragment",
+      "label": "The Third Atlas Fragment",
+      "meaning": "The narrative reward that completes the island's mystery."
+    }
+  ],
+  "learningObjectiveIds": [
+    "LO-05",
+    "LO-06"
+  ],
+  "scenes": [
+    {
+      "id": "USER-01",
+      "title": "Arrival at the Hall of Portraits",
+      "kind": "opening",
+      "location": "User Island — Hall Entrance",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "Another abandoned island. But something is different here."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "The records are complete. Every game has a description, a design, even a purpose."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then what's missing?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Look at the portraits. Every player has disappeared."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Why would someone erase the players?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "That's what we need to discover. A game can be perfectly designed on paper and still fail the people it was meant to help."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then maybe the missing portraits are connected to the message we found on Design Island."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. The architect warned us not to forget the players. Someone here appears to have done precisely that."
+        }
+      ],
+      "narrativePurpose": "Connect the island to the larger mystery and establish the importance of the intended audience."
+    },
+    {
+      "id": "USER-02",
+      "title": "Clue 1: The Missing Players",
+      "kind": "lesson_context",
+      "location": "The Hall of Forgotten Portraits",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "These records describe everything about the games except who should play them."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And that is a serious problem. Different players bring different experiences, expectations and needs."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Couldn't the designers simply guess what their players wanted?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "They could. But guessing is a poor replacement for understanding."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So how do designers learn about their audience?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "They investigate. Interviews, observations and other research methods help reveal problems that might otherwise remain invisible."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Let's study the surviving research notes. Perhaps they can tell us whose portraits belong here."
+        }
+      ],
+      "lessonId": "LESSON-05",
+      "narrativePurpose": "Introduce User-Centered Design, empathy, research methods and personas."
+    },
+    {
+      "id": "USER-03",
+      "title": "The Lost Research Files",
+      "kind": "challenge_context",
+      "location": "The Research Archive",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "I found a cabinet labeled 'Target Audience'. Most of the folders are empty."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "One file remains. It describes a team designing a learning game without knowing what its future players understand."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then they need information from the actual users."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Correct. But which research approach would help them discover the players' difficulties?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Let's examine the evidence before choosing."
+        }
+      ],
+      "challengeId": "SG-010",
+      "onCorrect": "The research cabinet unlocks. New notes appear describing the needs and experiences of the intended players.",
+      "onIncorrect": "The cabinet stays closed. The Archivist suggests choosing a method that gathers information directly from the target group rather than relying on assumptions.",
+      "narrativePurpose": "Apply knowledge of user research methods and the Empathize stage."
+    },
+    {
+      "id": "USER-04",
+      "title": "The Forgotten Persona",
+      "kind": "challenge_context",
+      "location": "The Portrait Restoration Room",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The research notes contain information about players' goals, experiences and difficulties."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Useful findings. But the designers need a clear picture of the audience they are trying to support."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "We could organize these findings into a fictional person representing the target group."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "A user persona. But be careful: the character should reflect research findings, not stereotypes or invented assumptions."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then let's rebuild the portrait from the evidence."
+        }
+      ],
+      "challengeId": "SG-011",
+      "onCorrect": "A previously blank portrait reveals a learner profile. The surrounding frames begin to glow, opening the way to another chamber.",
+      "onIncorrect": "The portrait remains unfinished. The Archivist reminds the Traveler that a useful persona represents the needs and characteristics of a specific user group.",
+      "narrativePurpose": "Test understanding of user personas and research-informed design decisions."
+    },
+    {
+      "id": "USER-05",
+      "title": "Clue 2: The Chamber of Balance",
+      "kind": "lesson_context",
+      "location": "The Chamber of Balance",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "There are two unfinished game records here. One looks entertaining but has no clear learning outcome."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And the other?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "It contains useful information, but players barely interact with anything."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Two very different designs, yet both have an important weakness."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "One forgets the educational goal. The other forgets the game experience."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Serious Games must consider their serious purpose, their game experience and the balance between them."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And even a promising design cannot be judged properly if nobody has tested it with its intended players."
+        }
+      ],
+      "lessonId": "LESSON-06",
+      "narrativePurpose": "Introduce Serious Game quality, the serious part, the game part, prototyping and testing."
+    },
+    {
+      "id": "USER-06",
+      "title": "The Unbalanced Game",
+      "kind": "challenge_context",
+      "location": "The Chamber's Central Record",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "This training game has impressive animations and exciting missions."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And what are the players supposed to learn?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "That's unclear. The missions don't seem connected to the training objective."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Then its entertainment features may be strong, but its serious purpose is poorly supported."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "We need to choose a design improvement that addresses both sides."
+        }
+      ],
+      "challengeId": "SG-012",
+      "onCorrect": "The two damaged records align. Their symbols connect, revealing that educational purpose and game experience should support each other.",
+      "onIncorrect": "The records separate again. The Archivist suggests considering whether the proposed improvement supports the game's intended learning outcome as well as the player experience.",
+      "narrativePurpose": "Apply the concept of balance between Serious Game quality dimensions."
+    },
+    {
+      "id": "USER-07",
+      "title": "The Untested Prototype",
+      "kind": "challenge_context",
+      "location": "The Prototype Gallery",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "Here's the final game record. It contains sketches and a working prototype."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Yet the testing section is completely blank."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the designers never observed how their intended users would respond?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Apparently not. They cannot know whether the interactions are understandable simply because the prototype works."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then the next step should involve the people who will actually use it."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Discover how the designers should test and improve their prototype."
+        }
+      ],
+      "challengeId": "SG-013",
+      "onCorrect": "The prototype record fills with observation notes and improvement suggestions. A hidden panel slides open, revealing the third Atlas fragment.",
+      "onIncorrect": "The testing record stays blank. The Archivist suggests gathering feedback from the target audience and observing how they interact with the prototype.",
+      "narrativePurpose": "Apply the Test stage of User-Centered Design and the value of target-user feedback."
+    },
+    {
+      "id": "USER-08",
+      "title": "The Final Portrait",
+      "kind": "ending",
+      "location": "The Hall of Forgotten Portraits",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The portraits are returning. I can finally see the people these games were intended to help."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And perhaps now you understand why their absence mattered."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "A designer can know the technology, the mechanics and the goal, but still miss what the users actually need."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Precisely. Understanding the player is not a detail to consider after everything else is finished."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "There's something written behind the final portrait."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Read it."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "'The islands were not divided because their knowledge was lost. They were divided because its connections were forgotten.'"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the missing bridges are connected to the missing pieces we've been restoring."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "That is becoming difficult to deny. Purpose, design and players: each discovery has revealed a connection someone wanted hidden."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "And now we have the third Atlas fragment."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Yes. But the Atlas still contains empty spaces. Our investigation is not over."
+        }
+      ],
+      "narrativePurpose": "Conclude Island 3, summarize the educational connections and continue the mystery of the vanished bridges."
+    }
+  ],
+  "review": {
+    "storyReviewed": false,
+    "educationalReferencesVerified": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Original narrative draft. Educational concepts and challenge alignment require final human review."
+  },
+  "educationalSourceContext": [
+    {
+      "file": "V02_User.pdf",
+      "pdfPages": [
+        5,
+        15,
+        19,
+        21,
+        28,
+        31,
+        32,
+        37,
+        43
+      ],
+      "usedFor": "User-Centered Design, research methods, personas, Serious Game quality, prototyping and testing. All story dialogue and fictional scenarios are original."
+    }
+  ]
+}

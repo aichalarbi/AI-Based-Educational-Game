@@ -1,0 +1,45 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-3",
+  "status": "draft",
+  "notesForTeam": "P4 answer rubrics for User Island. Correct answers and feedback are stored separately from student-facing challenges. Educational review and team approval are pending.",
+  "rubrics": [
+    {
+      "challengeId": "SG-010",
+      "correctOptionId": "b",
+      "feedbackCorrect": "Correct! Interviews with members of the target group can reveal their existing knowledge, difficulties and experiences. During the Empathize stage of User-Centered Design, researchers investigate what users actually need instead of relying on assumptions.",
+      "feedbackIncorrect": "Think about the purpose of the Empathize stage. Designers need information from the intended users, not only their own opinions. Directly researching the target group can help uncover needs that might otherwise be overlooked.",
+      "misconceptionCode": "ASSUMPTIONS_VS_USER_RESEARCH",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-011",
+      "correctOptionId": "d",
+      "feedbackCorrect": "Correct! A user persona is a fictional representation of a target group. It should reflect relevant characteristics, goals, needs and difficulties identified through user research. This helps designers make informed decisions for their intended audience.",
+      "feedbackIncorrect": "A persona should not be based only on the designer's preferences or invented stereotypes. Consider which description represents the target group's actual characteristics, goals and difficulties using the available research findings.",
+      "misconceptionCode": "PERSONA_VS_ASSUMPTIONS",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-012",
+      "correctOptionId": "a",
+      "feedbackCorrect": "Correct! A Serious Game should consider both the game experience and its serious purpose. Adding meaningful safety decisions and explanatory feedback can strengthen the connection between engaging gameplay and the intended training outcome.",
+      "feedbackIncorrect": "An entertaining game does not automatically achieve its educational purpose. Similarly, presenting information without meaningful gameplay does not guarantee a good game experience. Look for an improvement that connects the training objective with the player's actions.",
+      "misconceptionCode": "GAME_PART_VS_SERIOUS_PART",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-013",
+      "correctOptionId": "c",
+      "feedbackCorrect": "Correct! Testing a prototype with members of the intended target audience allows designers to observe how people interact with it, identify usability problems and gather feedback. The findings can then guide improvements to the design.",
+      "feedbackIncorrect": "A functioning prototype does not guarantee that its intended users will understand or enjoy using it. The Test stage involves observing real target users, listening to their feedback and using the findings to improve the design.",
+      "misconceptionCode": "PROTOTYPE_VS_USER_TESTING",
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
