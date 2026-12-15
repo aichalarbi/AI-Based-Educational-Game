@@ -1,6 +1,6 @@
+ 
 
-
-"""Validate P4 educational content for Islands 1-3.
+"""Validate P4 educational content for Islands 1-4.
 
 Run from the repository root:
     py content/validate_content.py
@@ -31,11 +31,15 @@ def required(obj, fields, label):
 
 def load(folder, filename):
     path = folder / filename
+
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
+
         if not isinstance(data, dict):
             raise ValueError("top level must be an object")
+
         return data
+
     except (OSError, UnicodeError, ValueError) as exc:
         ERRORS.append(
             f"{path.relative_to(ROOT)}: cannot read JSON: {exc}"
@@ -73,6 +77,7 @@ def collect(doc, field, id_field, island):
             key not in result,
             f"Island {island}: duplicate {id_field} {key}"
         )
+
         result[key] = item
 
         if field in GLOBAL_IDS:
@@ -100,7 +105,9 @@ def check_sources(obj, label):
             continue
 
         required(
-            ref, ["file", "topic"], f"{label} source {number}"
+            ref,
+            ["file", "topic"],
+            f"{label} source {number}"
         )
 
         page = ref.get("pdfPage")
@@ -135,12 +142,15 @@ def check_island(number):
     lessons = collect(
         docs["lessons"], "lessons", "id", number
     )
+
     challenges = collect(
         docs["challenges"], "challenges", "id", number
     )
+
     rubrics = collect(
         docs["rubrics"], "rubrics", "challengeId", number
     )
+
     scenes = collect(
         docs["scenes"], "scenes", "id", number
     )
@@ -148,6 +158,7 @@ def check_island(number):
     objectives = set()
     covered = set()
 
+    # Validate lessons and learning objectives
     for lesson_id, lesson in lessons.items():
         required(lesson, ["title", "body"], lesson_id)
         check_sources(lesson, lesson_id)
@@ -172,6 +183,12 @@ def check_island(number):
             )
             continue
 
+        if not all(isinstance(p, str) for p in prepared):
+            ERRORS.append(
+                f"{lesson_id}: invalid prepared challenge IDs"
+            )
+            continue
+
         check(
             len(prepared) == len(set(prepared)),
             f"{lesson_id}: duplicate prepared challenge ID"
@@ -191,12 +208,14 @@ def check_island(number):
                     "points to a different lesson"
                 )
 
+    # Validate challenges and correct answers
     for challenge_id, challenge in challenges.items():
         required(
             challenge,
             ["title", "prompt", "conceptId"],
             challenge_id
         )
+
         check_sources(challenge, challenge_id)
 
         lesson_id = challenge.get("lessonId")
@@ -206,6 +225,7 @@ def check_island(number):
             lesson_id in lessons,
             f"{challenge_id}: unknown lesson {lesson_id}"
         )
+
         check(
             scene_id in scenes,
             f"{challenge_id}: unknown story scene {scene_id}"
@@ -222,6 +242,7 @@ def check_island(number):
 
         if isinstance(goal, str) and goal.strip():
             covered.add(goal)
+
             check(
                 goal in objectives,
                 f"{challenge_id}: unknown learning objective {goal}"
@@ -255,14 +276,21 @@ def check_island(number):
 
         for option in options:
             if not isinstance(option, dict):
-                ERRORS.append(f"{challenge_id}: invalid option")
+                ERRORS.append(
+                    f"{challenge_id}: invalid option"
+                )
                 continue
 
             required(
-                option, ["id", "text"], f"{challenge_id} option"
+                option,
+                ["id", "text"],
+                f"{challenge_id} option"
             )
 
-            option_ids.append(option.get("id"))
+            option_id = option.get("id")
+
+            if isinstance(option_id, str):
+                option_ids.append(option_id)
 
         check(
             len(option_ids) == len(set(option_ids)),
@@ -275,6 +303,7 @@ def check_island(number):
             ERRORS.append(
                 f"{challenge_id}: missing rubric"
             )
+
         else:
             check(
                 rubric.get("correctOptionId") in option_ids,
@@ -292,12 +321,14 @@ def check_island(number):
                 f"{challenge_id} rubric"
             )
 
+    # Detect rubrics without corresponding challenges
     for rubric_id in rubrics:
         check(
             rubric_id in challenges,
             f"{rubric_id}: rubric without a challenge"
         )
 
+    # Validate story scenes and dialogue
     for scene_id, scene in scenes.items():
         required(scene, ["title"], scene_id)
 
@@ -322,7 +353,8 @@ def check_island(number):
         for line in dialogue:
             if isinstance(line, dict):
                 required(
-                    line, ["speaker", "text"],
+                    line,
+                    ["speaker", "text"],
                     f"{scene_id} dialogue"
                 )
             else:
@@ -330,11 +362,13 @@ def check_island(number):
                     f"{scene_id}: invalid dialogue entry"
                 )
 
+    # Ensure all learning objectives have challenges
     for goal in sorted(objectives - covered):
         ERRORS.append(
             f"Island {number}: objective {goal} has no challenge"
         )
 
+    # Island summary
     print(
         f"Island {number}: "
         f"{len(lessons)} lessons | "
@@ -346,9 +380,9 @@ def check_island(number):
 
 
 def main():
-    print("\nP4 CONTENT VALIDATION — ISLANDS 1-3")
+    print("\nP4 CONTENT VALIDATION — ISLANDS 1-4")
 
-    for number in (1, 2, 3):
+    for number in (1, 2, 3, 4):
         check_island(number)
 
     for error in ERRORS:
@@ -359,10 +393,12 @@ def main():
         return 1
 
     print("PASSED — All structural checks passed.")
+
     print(
         "NOTE: Educational accuracy and citations "
         "still require human review."
     )
+
     return 0
 
 
