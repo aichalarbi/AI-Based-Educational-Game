@@ -1,0 +1,213 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-2",
+  "islandTitle": "Design Island — The Broken Blueprint",
+  "missionTitle": "The Architect's Secret",
+  "language": "en",
+  "milestone": "M2",
+  "status": "draft",
+  "notesForTeam": "P4 educational challenges only. Correct answers and explanatory feedback are stored separately in island2_rubrics.json. Frontend and scoring implementation belong to the other team members.",
+  "learningObjectives": [
+    {
+      "id": "LO-03",
+      "description": "Identify game design elements, the characterizing goal of Serious Games, and player interaction mechanics."
+    },
+    {
+      "id": "LO-04",
+      "description": "Apply challenge-skill balance and select meaningful feedback for a Serious Game."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "SG-006",
+      "chapterId": "design",
+      "conceptId": "LO-03",
+      "activityType": "knowledge_check",
+      "difficulty": "easy",
+      "title": "The Missing Fifth Symbol",
+      "prompt": "The blueprint already includes mechanics, aesthetics, story and technology. Which missing element completes the Serious Game Pentad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A leaderboard that ranks all players"
+        },
+        {
+          "id": "b",
+          "text": "A characterizing goal beyond entertainment"
+        },
+        {
+          "id": "c",
+          "text": "A mandatory multiplayer mode"
+        },
+        {
+          "id": "d",
+          "text": "An additional visual-effects system"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 5,
+          "topic": "Game Tetrad and additional characterizing goal in the Serious Game Pentad"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "AI-assisted draft; check source, wording and distractors before approval."
+      },
+      "milestone": "M2",
+      "storySceneId": "DESIGN-03",
+      "lessonId": "LESSON-03"
+    },
+    {
+      "id": "SG-007",
+      "chapterId": "design",
+      "conceptId": "LO-03",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Repair the Interaction Diagram",
+      "prompt": "A laboratory-safety game lets players inspect equipment and choose how to respond to hazards. Which description is primarily about game mechanics?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The laboratory has dramatic lighting and realistic colors."
+        },
+        {
+          "id": "b",
+          "text": "A mystery explains why the laboratory was abandoned."
+        },
+        {
+          "id": "c",
+          "text": "Players inspect objects, choose actions and follow rules that determine the results."
+        },
+        {
+          "id": "d",
+          "text": "The game uses a particular engine to render the environment."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 17,
+          "topic": "Mechanics as player interactions, actions, rules and abilities"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "AI-assisted scenario; educational and terminology review pending."
+      },
+      "milestone": "M2",
+      "storySceneId": "DESIGN-04",
+      "lessonId": "LESSON-03"
+    },
+    {
+      "id": "SG-008",
+      "chapterId": "design",
+      "conceptId": "LO-04",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Balance the Clockwork Challenge",
+      "prompt": "Beginners find the first safety-training mission overwhelming, while experienced players find it trivial. Which change best addresses the challenge-skill balance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adjust task difficulty to the target learners' experience and skills."
+        },
+        {
+          "id": "b",
+          "text": "Give all players the hardest version, regardless of experience."
+        },
+        {
+          "id": "c",
+          "text": "Remove all meaningful decisions so everyone finishes quickly."
+        },
+        {
+          "id": "d",
+          "text": "Keep the difficulty unchanged and improve only the background music."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Flow, player backgrounds, skills and difficulty selection"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 27,
+          "topic": "Challenge-skill balance and awareness of the target group"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "AI-assisted design-decision item; check clarity and source alignment."
+      },
+      "milestone": "M2",
+      "storySceneId": "DESIGN-06",
+      "lessonId": "LESSON-04"
+    },
+    {
+      "id": "SG-009",
+      "chapterId": "design",
+      "conceptId": "LO-04",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Give the Silent Chamber a Voice",
+      "prompt": "After making a decision in a safety-training game, the player receives no response and cannot tell whether the action was appropriate. Which feedback would best support learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show an unrelated animation after every action."
+        },
+        {
+          "id": "b",
+          "text": "Stay silent so the player must guess whether anything happened."
+        },
+        {
+          "id": "c",
+          "text": "Only increase the player's score without explaining the result."
+        },
+        {
+          "id": "d",
+          "text": "Show the action's result and briefly explain why it was appropriate or inappropriate."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 33,
+          "topic": "Feedback indicating action outcomes and supporting motivation and learning"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 42,
+          "topic": "Missing feedback and player frustration or difficulty learning"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "AI-assisted example; confirm feedback phrasing during human review."
+      },
+      "milestone": "M2",
+      "storySceneId": "DESIGN-07",
+      "lessonId": "LESSON-04"
+    }
+  ]
+}
