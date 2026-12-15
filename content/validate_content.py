@@ -8,7 +8,7 @@ Run from the repository root:
 import json
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parent
+FOLDER = Path(__file__).resolve().parent / "island1"
 ERRORS = []
 
 
