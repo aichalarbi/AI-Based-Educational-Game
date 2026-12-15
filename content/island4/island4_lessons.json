@@ -1,0 +1,154 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-4",
+  "islandTitle": "Heaven's Island — The Final Sanctuary",
+  "language": "en",
+  "milestone": "Extension",
+  "status": "draft",
+  "notesForTeam": "P4 bonus final-island educational content. These lessons synthesize concepts taught on Islands 1-3 and prepare learners for four advanced challenges. Narrative rewards and sanctuary exploration are story concepts, not implemented game mechanics. Educational review and team approval are pending.",
+  "lessons": [
+    {
+      "id": "LESSON-07",
+      "chapterId": "final",
+      "title": "Clue 1: The Restored Atlas",
+      "order": 1,
+      "learningObjectiveIds": [
+        "LO-07"
+      ],
+      "estimatedReadingMinutes": 4,
+      "storyContext": {
+        "location": "Heaven's Island — The Sanctuary Entrance",
+        "discovery": "The Traveler reaches a peaceful island above the clouds. Three restored Atlas fragments float above a stone pedestal, but the Sanctuary Gate remains closed. Each fragment glows independently, yet none can activate the gate alone.",
+        "archivistIntro": "You've recovered three fragments: purpose, design and players. Each taught us something important, but the Atlas is still incomplete. Its final secret is not another isolated fact. It is the connection between everything you have learned.",
+        "archivistOutro": "A Serious Game cannot succeed through purpose alone, design alone, or knowledge of its players alone. You must consider how these parts support one another. Only then can we begin the final trial."
+      },
+      "body": "Throughout the journey, three connected principles have emerged. First, a Serious Game is designed to entertain while achieving at least one additional characterizing goal, such as learning or training. Second, its game design should support that goal. The Game Tetrad describes mechanics, aesthetics, story and technology, while Serious Games add the characterizing goal as a fifth element. Mechanics determine how players interact with the game through actions and rules. Third, designers must understand their intended users. Players have different backgrounds, abilities and needs, which influence the suitability of challenges, presentation and feedback. User-Centered Design uses research to identify those needs and testing to examine whether a proposed solution works for its target audience. These principles are interconnected: the serious purpose informs the design, the design provides meaningful player actions, and knowledge of the target audience helps determine whether those actions are appropriate. When examining a Serious Game, consider all three perspectives rather than judging its features separately.",
+      "originalExample": {
+        "title": "The Community Emergency Atlas",
+        "description": "Imagine a Serious Game designed to help community volunteers practice decisions during a flood warning. Its characterizing goal is to support appropriate emergency-response decisions. Players examine fictional situations, choose actions and see their consequences. The game uses an interactive map and a story about helping a neighborhood. However, the designers must also consider whether inexperienced volunteers understand the instructions, whether the difficulty matches their skills, and whether feedback explains the consequences of their choices.",
+        "pointToNotice": "The serious purpose, game mechanics and target audience are not independent design decisions. They must support one another if the game is to provide a meaningful training experience."
+      },
+      "keyTakeaways": [
+        "A Serious Game combines entertainment with at least one additional characterizing goal.",
+        "Game design elements should support that goal rather than exist as unrelated features.",
+        "Mechanics define meaningful player actions and interactions.",
+        "The target audience influences suitable difficulty, explanations and feedback.",
+        "A complete design analysis connects purpose, design decisions and user needs."
+      ],
+      "preparesForChallenges": [
+        "SG-014",
+        "SG-015"
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Serious Games definition and characterizing goals"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 5,
+          "topic": "Game Tetrad, Pentad and interdependent design elements"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 17,
+          "topic": "Mechanics as player interactions and rules"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Player background, skills and difficulty"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 19,
+          "topic": "Understanding the target group through research"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Integrated lesson based on previously taught concepts. Source pages identified; final human review and approval pending. The emergency scenario and narrative are original."
+      }
+    },
+    {
+      "id": "LESSON-08",
+      "chapterId": "final",
+      "title": "Clue 2: The Trial of the Atlas",
+      "order": 2,
+      "learningObjectiveIds": [
+        "LO-08"
+      ],
+      "estimatedReadingMinutes": 4,
+      "storyContext": {
+        "location": "Heaven's Island — The Chamber of the Final Trial",
+        "discovery": "Inside the Sanctuary Gate, the Traveler discovers a collection of unfinished Serious Game designs. Each appears convincing at first glance, but the Atlas reveals contradictions between the intended purpose, player interactions and target audience.",
+        "archivistIntro": "The final trial is different. You will not succeed by recognizing one definition at a time. Each design contains several connected decisions. Some appear reasonable until you consider the whole experience.",
+        "archivistOutro": "When you examine a design, ask what it is meant to achieve, how players are expected to achieve it, who those players are, and what evidence supports the designer's assumptions. A strong answer must consider all four questions."
+      },
+      "body": "Evaluating a Serious Game requires more than deciding whether it seems entertaining or educational. Begin by identifying its characterizing goal: what additional outcome is the game intended to support? Next, inspect the player experience. Consider whether its mechanics provide opportunities to practice relevant decisions or skills, whether its difficulty matches the intended users, and whether feedback helps players understand the results of their actions. Then examine the target audience. User research and personas can help designers understand players' backgrounds, needs and difficulties. Finally, consider evaluation evidence. Testing a prototype with intended users can reveal usability problems and guide improvements, but positive reactions alone do not prove that the serious goal has been achieved. A well-justified design recommendation should address the most important weakness without unnecessarily sacrificing the other aspects of the game. The strongest solutions connect the serious objective with meaningful gameplay, user needs and appropriate evaluation.",
+      "originalExample": {
+        "title": "The Sanctuary's Unfinished Training Game",
+        "description": "A fictional emergency-preparedness game is intended to teach beginners how to respond to hazards. It features beautiful environments and rewards players for completing missions quickly. However, it does not explain why their decisions are safe or unsafe, and its missions assume knowledge that beginners may not have. A stronger approach would connect rewards to relevant decisions, provide explanatory feedback, consider beginner-friendly difficulty and test the design with the intended audience. To evaluate the training goal itself, the team would also need evidence of what players actually learned or can do.",
+        "pointToNotice": "An integrated evaluation identifies interacting weaknesses. Improving visuals or adding rewards alone would not resolve problems involving educational purpose, player ability, feedback and learning effectiveness."
+      },
+      "keyTakeaways": [
+        "Evaluate the serious purpose and the game experience together.",
+        "Identify whether player actions support the intended educational or training goal.",
+        "Consider challenge difficulty and feedback in relation to the target audience.",
+        "Use user research and prototype testing to improve the design.",
+        "Distinguish usability feedback from evidence of educational effectiveness.",
+        "Justify improvements by explaining how they connect the game's purpose, design and users."
+      ],
+      "preparesForChallenges": [
+        "SG-016",
+        "SG-017"
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Characterizing goals of Serious Games"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Challenge difficulty and player skills"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 33,
+          "topic": "Feedback and its relevance to learning"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 5,
+          "topic": "Serious Game quality: serious part, game part and balance"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 28,
+          "topic": "Defining user needs from research findings"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 43,
+          "topic": "Prototype testing with target users and feedback-based improvements"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Final synthesis lesson. Source pages identified; evaluation guidance combines previously introduced course concepts and requires final human review. The example and narrative are original."
+      }
+    }
+  ]
+}
