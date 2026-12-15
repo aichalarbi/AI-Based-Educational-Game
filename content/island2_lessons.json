@@ -1,0 +1,123 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-2",
+  "islandTitle": "Design Island — The Broken Blueprint",
+  "language": "en",
+  "milestone": "M2",
+  "status": "draft",
+  "notesForTeam": "P4 educational and narrative content only. Frontend and learning-engine implementation are handled by other team members. Lesson and challenge references use unique IDs.",
+  "lessons": [
+    {
+      "id": "LESSON-03",
+      "chapterId": "design",
+      "title": "Clue 1: The Five-Part Blueprint",
+      "order": 1,
+      "learningObjectiveIds": ["LO-03"],
+      "estimatedReadingMinutes": 3,
+      "storyContext": {
+        "location": "The Architect's Workshop",
+        "discovery": "A damaged blueprint displays four connected symbols and an empty space where a fifth symbol should be.",
+        "archivistIntro": "Four symbols remain: mechanics, aesthetics, story and technology. But this blueprint belonged to a Serious Game. Something essential has been erased.",
+        "archivistOutro": "A good design is not just a collection of features. Each element must support the others, especially the purpose the game was created to achieve."
+      },
+      "body": "The Game Tetrad describes four interconnected elements of game design: mechanics, aesthetics, story and technology. Mechanics describe how players interact with the game through actions, rules, abilities and other systems. Aesthetics concern the player's sensory experience, while story provides narrative context and technology enables the game to function. In Serious Games, a fifth element is added: the characterizing goal. This represents the additional purpose beyond entertainment, such as learning or training. These elements should support one another rather than be designed in isolation.",
+      "originalExample": {
+        "title": "The Laboratory Safety Blueprint",
+        "description": "Imagine a game where players investigate safety hazards in a laboratory. Mechanics include examining objects and choosing actions. The story places players in a training mission. Aesthetics help communicate the laboratory setting, while technology enables the interactions. The characterizing goal is to help players recognize hazards and practice safer decisions.",
+        "pointToNotice": "The game's educational purpose should influence its mechanics, story, aesthetics and technical design."
+      },
+      "keyTakeaways": [
+        "The Game Tetrad consists of mechanics, aesthetics, story and technology.",
+        "Serious Games add a fifth element: the characterizing goal.",
+        "Mechanics define how players interact with the game.",
+        "The design elements should support one another."
+      ],
+      "preparesForChallenges": [
+        "SG-006",
+        "SG-007"
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 5,
+          "topic": "Game Tetrad, Serious Game Pentad and characterizing goal"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 17,
+          "topic": "Mechanics: actions, rules, abilities and player interaction"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Lecture pages identified. Educational accuracy and wording require final human review."
+      }
+    },
+    {
+      "id": "LESSON-04",
+      "chapterId": "design",
+      "title": "Clue 2: The Unbalanced Clock",
+      "order": 2,
+      "learningObjectiveIds": ["LO-04"],
+      "estimatedReadingMinutes": 3,
+      "storyContext": {
+        "location": "The Clockwork Chamber",
+        "discovery": "Three mysterious clocks react differently. One barely moves, another spins uncontrollably, and the third has stopped displaying its signals.",
+        "archivistIntro": "Strange. One clock offers almost no challenge, another demands more than its operator can manage, and the last gives no indication of what went wrong. What do these failures have in common?",
+        "archivistOutro": "Difficulty matters, but so does understanding the result of an action. A player needs challenges suited to their abilities and feedback that helps them learn."
+      },
+      "body": "Game difficulty should be considered in relation to the player's skills, background and motivation. Players do not all begin with the same experience, so a challenge that feels simple to one person may be overwhelming to another. Flow is associated with an appropriate relationship between challenge and skill. A game that is consistently too easy may become boring, while a game that is too difficult may frustrate players. Feedback is another important part of the experience. It communicates the result of a player's action and helps them understand what happened. Feedback can be visual, auditory or presented through other suitable forms. In educational games, useful feedback can also explain why an answer or decision was appropriate or inappropriate.",
+      "originalExample": {
+        "title": "The Emergency Response Training Clock",
+        "description": "Imagine a safety-training game used by beginners and experienced learners. Beginners practice identifying obvious hazards, while advanced learners evaluate situations containing several possible risks. After each decision, the game explains its consequences. This gives learners a challenge appropriate to their current ability and information they can use to improve.",
+        "pointToNotice": "Challenge difficulty should consider the target group, while feedback should make the outcome of an action understandable."
+      },
+      "keyTakeaways": [
+        "Players differ in their experience, skills and motivation.",
+        "Difficulty should be designed with the target group in mind.",
+        "Flow relates to the balance between challenge and skill.",
+        "Feedback helps players understand the results of their actions.",
+        "Missing or unclear feedback can cause frustration and make learning harder."
+      ],
+      "preparesForChallenges": [
+        "SG-008",
+        "SG-009"
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Flow, difficulty, player background and skill"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 27,
+          "topic": "Challenge-skill relationship and target group"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 33,
+          "topic": "Feedback, motivation and learning"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 42,
+          "topic": "Consequences of insufficient feedback"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Lecture pages identified. Educational accuracy and wording require final human review."
+      }
+    }
+  ]
+}
