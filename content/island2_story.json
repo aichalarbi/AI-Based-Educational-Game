@@ -1,0 +1,316 @@
+
+{
+  "datasetVersion": "0.5.0-draft",
+  "islandId": "island-2",
+  "islandTitle": "Design Island — The Broken Blueprint",
+  "missionTitle": "The Architect's Secret",
+  "language": "en",
+  "milestone": "M2",
+  "contentOwner": "P4 — Content Engineering & Evaluation",
+  "status": "draft",
+  "originalStory": true,
+  "authorNote": "Original narrative content only. Scenes reference educational lessons and challenges by ID. Frontend, navigation, scoring and progression are handled by other team members.",
+  "premise": "After restoring the first Atlas fragment, the Traveler and the Archivist reach Design Island. Inside an abandoned workshop, they discover damaged blueprints and malfunctioning clockwork devices. The missing pieces reveal how Serious Games are designed and why understanding the player matters.",
+  "characters": [
+    {
+      "id": "archivist",
+      "name": "The Archivist",
+      "role": "Guide and investigator",
+      "voice": "Intelligent, observant, slightly mysterious and occasionally dry-witted."
+    },
+    {
+      "id": "traveler",
+      "name": "The Traveler",
+      "role": "Learner and investigator",
+      "voice": "Curious, thoughtful and determined to uncover the mystery."
+    }
+  ],
+  "narrativeObjects": [
+    {
+      "id": "blueprint",
+      "label": "The Broken Blueprint",
+      "meaning": "Represents the interconnected elements of game design."
+    },
+    {
+      "id": "fifth_symbol",
+      "label": "The Missing Fifth Symbol",
+      "meaning": "Represents the characterizing goal of a Serious Game."
+    },
+    {
+      "id": "clockwork",
+      "label": "The Unbalanced Clock",
+      "meaning": "Represents challenge difficulty, player skills and feedback."
+    },
+    {
+      "id": "atlas_fragment",
+      "label": "The Second Atlas Fragment",
+      "meaning": "The narrative reward that reveals a clue about User Island."
+    }
+  ],
+  "learningObjectiveIds": [
+    "LO-03",
+    "LO-04"
+  ],
+  "scenes": [
+    {
+      "id": "DESIGN-01",
+      "title": "Arrival at the Forgotten Workshop",
+      "kind": "opening",
+      "location": "Design Island — Workshop Entrance",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The bridge led us here. Is this another archive?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Not quite. This is where the islands' designs were once recorded."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then why is everything abandoned?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Look at the blueprints. Nothing has been destroyed. Someone removed only the pieces that make the designs understandable."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So we need to work out what's missing."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. And judging by the state of this workshop, whoever did this knew precisely what they were looking for."
+        }
+      ],
+      "narrativePurpose": "Connect Island 2 to the wider mystery and introduce the design workshop."
+    },
+    {
+      "id": "DESIGN-02",
+      "title": "Clue 1: The Missing Fifth Symbol",
+      "kind": "lesson_context",
+      "location": "The Architect's Workshop",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "This blueprint has four symbols connected in a circle. But there's an empty space in the middle."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Mechanics, aesthetics, story and technology. The four familiar elements of game design."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "And the missing fifth element?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "That's the interesting part. This blueprint belongs to a Serious Game."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Before we restore it, we need to understand how the parts fit together."
+        }
+      ],
+      "lessonId": "LESSON-03",
+      "narrativePurpose": "Introduce the Game Tetrad and the additional characterizing goal."
+    },
+    {
+      "id": "DESIGN-03",
+      "title": "The Fifth Symbol",
+      "kind": "challenge_context",
+      "location": "The Central Blueprint",
+      "dialogue": [
+        {
+          "speaker": "The Archivist",
+          "text": "The four design elements are still here. The missing symbol must explain what makes this blueprint different from an ordinary entertainment game."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then the answer should tell us why the game exists beyond entertainment."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Let's see whether you've found the missing piece."
+        }
+      ],
+      "challengeId": "SG-006",
+      "onCorrect": "The missing fifth symbol glows on the blueprint. The lines connecting the design elements become visible again.",
+      "onIncorrect": "The empty space remains dark. The Archivist suggests looking for the additional purpose of a Serious Game.",
+      "narrativePurpose": "Test understanding of the characterizing goal within the Game Pentad."
+    },
+    {
+      "id": "DESIGN-04",
+      "title": "The Mechanic's Test",
+      "kind": "challenge_context",
+      "location": "The Workshop's Mechanical Table",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The blueprint is clearer now, but this machine still doesn't work."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "It describes the actions available to a player. Yet someone has mixed those actions with visual and narrative details."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "We need to identify the actual game mechanics."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Precisely. A convincing story is useful, but it doesn't tell us what the player can actually do."
+        }
+      ],
+      "challengeId": "SG-007",
+      "onCorrect": "The mechanical diagram becomes readable. The workshop reveals a hidden passage toward the clockwork chamber.",
+      "onIncorrect": "The machine remains still. The Archivist reminds the Traveler to distinguish player actions and rules from presentation elements.",
+      "narrativePurpose": "Apply the concept of game mechanics in a practical scenario."
+    },
+    {
+      "id": "DESIGN-05",
+      "title": "Clue 2: The Unbalanced Clock",
+      "kind": "lesson_context",
+      "location": "The Clockwork Chamber",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "There are three clocks here. One barely moves, another spins uncontrollably, and the third has stopped showing its signals."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Curious. They appear to have the same purpose, yet none of them works as intended."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Perhaps they're too difficult to control."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "For whom? That's the question. A beginner and an experienced player may experience the same challenge very differently."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And even a suitable challenge becomes frustrating when players cannot understand the results of their actions."
+        }
+      ],
+      "lessonId": "LESSON-04",
+      "narrativePurpose": "Introduce flow, challenge-skill balance and feedback."
+    },
+    {
+      "id": "DESIGN-06",
+      "title": "The Difficulty Problem",
+      "kind": "challenge_context",
+      "location": "The Clockwork Chamber",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The first clock is too simple, but the second seems impossible."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "The original designer expected every player to have the same abilities."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "But players have different experience and skills."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Now decide how the designer could improve the challenge."
+        }
+      ],
+      "challengeId": "SG-008",
+      "onCorrect": "The clocks begin moving at a steady rhythm. Their mechanisms finally respond in a predictable way.",
+      "onIncorrect": "The clocks fall out of rhythm again. The Archivist suggests considering the relationship between player ability and challenge difficulty.",
+      "narrativePurpose": "Apply flow and challenge-skill balance to a design decision."
+    },
+    {
+      "id": "DESIGN-07",
+      "title": "The Silent Feedback Chamber",
+      "kind": "challenge_context",
+      "location": "The Final Clockwork Station",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The last machine reacts when I use it, but there's no indication of whether I did anything correctly."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Then the problem isn't the challenge itself. The player has no way to understand the result."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "It needs feedback."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Yes. But not just noise or decoration. Think about what would help a learner recognize a mistake and improve."
+        }
+      ],
+      "challengeId": "SG-009",
+      "onCorrect": "The final machine displays its response clearly. A concealed compartment opens, revealing a second Atlas fragment.",
+      "onIncorrect": "The machine remains silent. The Archivist points out that effective feedback should make the outcome of an action understandable.",
+      "narrativePurpose": "Identify meaningful feedback in an educational-game scenario."
+    },
+    {
+      "id": "DESIGN-08",
+      "title": "The Architect's Hidden Message",
+      "kind": "ending",
+      "location": "The Workshop's Secret Chamber",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The machines are working again. Is that the next Atlas fragment?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "It is. And there seems to be something written beneath the blueprint."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Can you read it?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Only part of it. It says: 'A perfect design means nothing if you forget who it was made for.'"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Who it was made for? The players?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Perhaps. The first island taught us why a game exists. This one showed us how its parts work together."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Now we have to discover whose needs the design is meant to serve."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Where does the Atlas lead next?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "User Island. And I suspect the next missing piece will be harder to find."
+        }
+      ],
+      "narrativePurpose": "Conclude the design mystery and introduce user-centered design as the next island's educational theme."
+    }
+  ],
+  "review": {
+    "storyReviewed": false,
+    "educationalReferencesVerified": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Original narrative draft. Educational concepts should be checked against V03_Gamedesign.pdf before approval."
+  },
+  "educationalSourceContext": [
+    {
+      "file": "V03_Gamedesign.pdf",
+      "pdfPages": [5, 17, 26, 27, 33, 42],
+      "usedFor": "Game Tetrad, mechanics, flow, difficulty and feedback concepts. Story and dialogue are original."
+    }
+  ]
+}
