@@ -1,0 +1,273 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-4",
+  "islandTitle": "Heaven's Island — The Final Sanctuary",
+  "missionTitle": "The Trial of the Atlas",
+  "language": "en",
+  "milestone": "Extension",
+  "status": "draft",
+  "notesForTeam": "P4 optional final-island assessment. All four challenges require learners to combine concepts from earlier islands. Correct answers and explanations are kept in island4_rubrics.json. Final educational review and team approval are pending.",
+  "learningObjectives": [
+    {
+      "id": "LO-07",
+      "description": "Analyze Serious Game proposals by connecting characterizing goals, game design, mechanics and the intended player experience."
+    },
+    {
+      "id": "LO-08",
+      "description": "Evaluate complex Serious Game design decisions using user needs, prototype feedback, learning objectives and appropriate evidence."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "SG-014",
+      "chapterId": "final",
+      "conceptId": "LO-07",
+      "activityType": "integrated_analysis",
+      "difficulty": "hard",
+      "title": "Trial I: The Lost Purpose",
+      "prompt": "A museum is considering four interactive projects about historical evidence. Its educational goal is to help visitors distinguish reliable historical claims from unsupported ones. Which proposal most clearly qualifies as a Serious Game designed around this characterizing goal, rather than merely adding game elements or reusing an entertainment game?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an existing commercial mystery game during a workshop, then ask visitors to discuss whether its historical details were accurate."
+        },
+        {
+          "id": "b",
+          "text": "Award badges when visitors complete the museum's existing reading activities and answer short factual questions, without creating a complete game."
+        },
+        {
+          "id": "c",
+          "text": "Develop an investigation game in which visitors examine conflicting sources, make evidence-based decisions and receive consequences and feedback, with historical reasoning as an intended goal from the start."
+        },
+        {
+          "id": "d",
+          "text": "Develop an entertaining treasure-hunting game with realistic historical scenery and add an optional information booklet afterward, without integrating historical reasoning into the game's objectives or actions."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Definition of Serious Games and characterizing goals"
+        },
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 12,
+          "topic": "Gamification and game elements in non-game activities"
+        },
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 25,
+          "topic": "Distinction between Serious Games and Serious Gaming"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 5,
+          "topic": "The characterizing goal as part of integrated Serious Game design"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original integrated classification scenario. Distinctions reflect the course terminology; final question review pending."
+      },
+      "milestone": "Extension",
+      "storySceneId": "HEAVEN-03",
+      "lessonId": "LESSON-07"
+    },
+    {
+      "id": "SG-015",
+      "chapterId": "final",
+      "conceptId": "LO-07",
+      "activityType": "integrated_design_decision",
+      "difficulty": "hard",
+      "title": "Trial II: The Broken Design",
+      "prompt": "A first-aid Serious Game aims to help beginners practice appropriate emergency-response priorities. Players choose actions during timed missions, but the scoring system rewards speed more strongly than safe decisions. Incorrect but fast responses can receive high scores, and the game rarely explains why an action was appropriate. Which redesign best aligns the mechanics, feedback, difficulty and training goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the speed-focused scoring system to preserve competition, but add an optional first-aid reference section outside the missions."
+        },
+        {
+          "id": "b",
+          "text": "Reward appropriate emergency decisions, explain their consequences through feedback, and adjust time pressure to beginner abilities while preserving meaningful interactive challenges."
+        },
+        {
+          "id": "c",
+          "text": "Reward correct decisions and show a success indicator after each action, but retain the same demanding time limits even though the game targets beginners."
+        },
+        {
+          "id": "d",
+          "text": "Adapt the missions' visual complexity and add realistic emergency sounds, while keeping speed as the primary scoring criterion."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 5,
+          "topic": "Relationship between mechanics and the characterizing goal"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 17,
+          "topic": "Mechanics as player actions and rules"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Difficulty selection according to player skills and background"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 33,
+          "topic": "Feedback and its role in player understanding and learning"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original first-aid game scenario intended to assess integrated design reasoning. It is not real-world medical guidance. Educational review pending."
+      },
+      "milestone": "Extension",
+      "storySceneId": "HEAVEN-04",
+      "lessonId": "LESSON-07"
+    },
+    {
+      "id": "SG-016",
+      "chapterId": "final",
+      "conceptId": "LO-08",
+      "activityType": "integrated_design_decision",
+      "difficulty": "hard",
+      "title": "Trial III: The Forgotten Player",
+      "prompt": "A disaster-preparedness Serious Game was originally tested with experienced volunteers, who rated its missions highly. The game will now be used by beginners. During a small preliminary session, beginners struggle with technical terms, miss important instructions and abandon difficult missions. The educational goal remains relevant. What is the most defensible next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the existing design because positive ratings from experienced volunteers are sufficient evidence that the game suits the new audience."
+        },
+        {
+          "id": "b",
+          "text": "Add a glossary of technical terms and retain the current difficulty settings, using the previous ratings as the main evidence of quality."
+        },
+        {
+          "id": "c",
+          "text": "Introduce easier missions selected by the development team, but avoid further user research so the original design is not influenced by individual opinions."
+        },
+        {
+          "id": "d",
+          "text": "Investigate the beginners' needs through interviews and observation, use the findings to revise instructions and difficulty, and test the revised prototype with the intended audience."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 19,
+          "topic": "Empathize: researching the intended audience"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 21,
+          "topic": "User research methods"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 28,
+          "topic": "Define: identifying needs and problems from research"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 43,
+          "topic": "Testing with target users and improving designs based on feedback"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 26,
+          "topic": "Differences in player skill, background and suitable difficulty"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original scenario combining audience research, difficulty and iterative testing. Final review pending."
+      },
+      "milestone": "Extension",
+      "storySceneId": "HEAVEN-06",
+      "lessonId": "LESSON-08"
+    },
+    {
+      "id": "SG-017",
+      "chapterId": "final",
+      "conceptId": "LO-08",
+      "activityType": "integrated_evaluation",
+      "difficulty": "hard",
+      "title": "Trial IV: The Final Judgment",
+      "prompt": "A team develops a cybersecurity Serious Game for beginner university students. It is entertaining, and most test participants enjoy the missions. However, several players repeatedly choose unsafe actions, misunderstand the feedback and cannot explain the relevant security principles afterward. The team wants to claim that the game is educationally effective. Which plan provides the strongest justification for improving and evaluating the game?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Revise the missions so decisions and feedback support the security-learning goal, test usability with the intended audience, and assess understanding through relevant learning tasks rather than relying only on enjoyment."
+        },
+        {
+          "id": "b",
+          "text": "Keep the current missions because positive enjoyment ratings demonstrate a successful game experience, then use completion rates as the main indicator of learning."
+        },
+        {
+          "id": "c",
+          "text": "Add clearer instructions and a short knowledge quiz, but judge success mainly from the quiz's completion rate without examining whether players understand or apply the concepts."
+        },
+        {
+          "id": "d",
+          "text": "Reduce the difficulty of all missions and track how quickly players finish, treating faster completion as evidence that the educational goal has been achieved."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "01_Introduction_Serious_Games.pdf",
+          "pdfPage": 11,
+          "topic": "Characterizing goals of Serious Games"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 17,
+          "topic": "Mechanics and meaningful player actions"
+        },
+        {
+          "file": "V03_Gamedesign.pdf",
+          "pdfPage": 33,
+          "topic": "Feedback and player learning"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 5,
+          "topic": "Serious Game quality: serious part, game part and their balance"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 43,
+          "topic": "Prototype testing with intended users and iterative improvement"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original capstone evaluation scenario. The distinction between user enjoyment and evidence of learning is a synthesis of the course concepts; it is not presented as a direct quotation from the slides. Final human review pending."
+      },
+      "milestone": "Extension",
+      "storySceneId": "HEAVEN-07",
+      "lessonId": "LESSON-08"
+    }
+  ]
+}
