@@ -1,0 +1,491 @@
+
+{
+  "datasetVersion": "0.5.0-draft",
+  "islandId": "island-4",
+  "islandTitle": "Heaven's Island — The Final Sanctuary",
+  "missionTitle": "The Trial of the Atlas",
+  "language": "en",
+  "milestone": "Extension",
+  "contentOwner": "P4 — Content Engineering & Evaluation",
+  "status": "draft",
+  "originalStory": true,
+  "authorNote": "Original narrative content for the optional final island. Scenes reference educational lessons and challenges by ID. The sanctuary, gate, restoration and free-exploration ending are narrative concepts, not implemented gameplay features.",
+  "premise": "After restoring three Atlas fragments across Foundations Island, Design Island and User Island, the Traveler and the Archivist discover the final bridge. It leads to Heaven's Island, a peaceful sanctuary floating above the clouds. However, the Sanctuary Gate remains sealed. To enter, the Traveler must complete four difficult trials that combine everything learned throughout the journey. Only by understanding the relationship between purpose, design and players can the Traveler restore the Atlas and finally find a place to call home.",
+  "characters": [
+    {
+      "id": "archivist",
+      "name": "The Archivist",
+      "role": "Guide, investigator and keeper of the Atlas",
+      "voice": "Wise, observant, mysterious, encouraging and occasionally humorous."
+    },
+    {
+      "id": "traveler",
+      "name": "The Traveler",
+      "role": "Learner, explorer and restorer of the bridges",
+      "voice": "Curious, determined, increasingly confident and reflective."
+    }
+  ],
+  "narrativeObjects": [
+    {
+      "id": "sanctuary_gate",
+      "label": "The Sanctuary Gate",
+      "meaning": "Represents the final integrated assessment."
+    },
+    {
+      "id": "restored_atlas",
+      "label": "The Atlas of Play",
+      "meaning": "Represents the combined knowledge recovered from the islands."
+    },
+    {
+      "id": "three_fragments",
+      "label": "The Three Atlas Fragments",
+      "meaning": "Represent purpose, design and understanding the player."
+    },
+    {
+      "id": "trial_pedestal",
+      "label": "The Pedestal of Trials",
+      "meaning": "Represents the four advanced educational challenges."
+    },
+    {
+      "id": "sanctuary",
+      "label": "Heaven's Island Sanctuary",
+      "meaning": "Represents completion, freedom, reflection and the reward for completing the journey."
+    }
+  ],
+  "learningObjectiveIds": [
+    "LO-07",
+    "LO-08"
+  ],
+  "scenes": [
+    {
+      "id": "HEAVEN-01",
+      "title": "The Last Bridge",
+      "kind": "opening",
+      "location": "Heaven's Island — The Cloud Bridge",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "I never thought we would find another bridge. Look at this place."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Heaven's Island. The sanctuary described in the oldest pages of the Atlas."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "It's beautiful. No broken machines, no abandoned archives, no missing portraits."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And hopefully no mysterious clocks. I believe we've had enough of those."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Does that mean our journey is finally over?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Not quite. Do you see the gate at the center of the island?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "It's closed."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "The Atlas has brought us here, but the sanctuary will not open until its fragments are fully connected."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then there's one last mystery."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "One last trial, Traveler. And this time, everything you've learned will matter."
+        }
+      ],
+      "narrativePurpose": "Introduce the final island, establish its peaceful atmosphere and reveal the last assessment."
+    },
+    {
+      "id": "HEAVEN-02",
+      "title": "Clue 1: The Restored Atlas",
+      "kind": "lesson_context",
+      "location": "The Sanctuary Entrance — Atlas Pedestal",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The three Atlas fragments are floating above the pedestal. Why aren't they joining together?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Because collecting knowledge is not the same as understanding how it connects."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The first fragment was about the purpose of Serious Games."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Correct. The characterizing goal. The reason a game exists beyond entertainment."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The second was about design: mechanics, aesthetics, story, technology, difficulty and feedback."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And the third?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The players. Understanding their needs instead of assuming we already know them."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. The final secret is that none of those ideas works properly in isolation."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the Atlas needs us to connect them."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And the first step is remembering what each fragment was meant to teach."
+        }
+      ],
+      "lessonId": "LESSON-07",
+      "narrativePurpose": "Review the three previous islands and introduce the integrated educational objective."
+    },
+    {
+      "id": "HEAVEN-03",
+      "title": "Trial I: The Lost Purpose",
+      "kind": "challenge_context",
+      "location": "The Sanctuary Gate — First Seal",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The gate is showing us a game design. It looks entertaining, but something about it feels incomplete."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "The first seal tests whether you can recognize a game's serious purpose in a more complicated situation."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So I shouldn't judge it only by whether it has points, missions or rewards."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Look for the intended outcome beyond entertainment, and consider whether that purpose actually shapes the experience."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then I'll examine what the designers wanted players to gain from the game."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Good. The first seal awaits your judgment."
+        }
+      ],
+      "challengeId": "SG-014",
+      "onCorrect": "The first seal shines with golden light. The fragment representing purpose moves closer to the center of the Atlas.",
+      "onIncorrect": "The first seal remains closed. The Archivist suggests distinguishing the game's intended serious outcome from its entertainment features and reward systems.",
+      "narrativePurpose": "Apply the Serious Game definition and characterizing-goal concept to an integrated scenario."
+    },
+    {
+      "id": "HEAVEN-04",
+      "title": "Trial II: The Broken Design",
+      "kind": "challenge_context",
+      "location": "The Sanctuary Gate — Second Seal",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "Another design has appeared. Its educational purpose is clear, but the activities don't seem to support it."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "A familiar problem. A good intention does not guarantee a good game."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The mechanics, difficulty and feedback should help players achieve the intended goal."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Yes. But remember that changing one feature can affect the others. Consider the complete experience."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "I need to find an improvement that connects the learning objective with meaningful player actions."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Then you're ready for the second seal."
+        }
+      ],
+      "challengeId": "SG-015",
+      "onCorrect": "The second seal opens. The Atlas fragment representing design connects with the first, revealing part of a luminous bridge.",
+      "onIncorrect": "The second seal flickers. The Archivist reminds the Traveler to examine whether the mechanics and feedback meaningfully support the serious goal.",
+      "narrativePurpose": "Evaluate how interconnected design elements support or undermine a Serious Game's purpose."
+    },
+    {
+      "id": "HEAVEN-05",
+      "title": "Clue 2: The Chamber of the Final Trial",
+      "kind": "lesson_context",
+      "location": "Heaven's Island — Inner Trial Chamber",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "Two seals are open, but the Atlas still isn't complete."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "You've shown that you can recognize a purpose and examine the design. But that is only part of the task."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "We're missing the players again."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Precisely. The strongest design is not necessarily the most elaborate. It must also be suitable for the people who will experience it."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "And we need evidence that it works for them."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Research can help designers understand users. Prototype testing can reveal usability problems. But those findings alone don't automatically prove that learning has occurred."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the final trials ask us to evaluate the whole game, not just one part."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. Think carefully. The sanctuary is close."
+        }
+      ],
+      "lessonId": "LESSON-08",
+      "narrativePurpose": "Prepare the learner for the final synthesis of serious goals, gameplay, user needs and evaluation."
+    },
+    {
+      "id": "HEAVEN-06",
+      "title": "Trial III: The Forgotten Player",
+      "kind": "challenge_context",
+      "location": "The Sanctuary Gate — Third Seal",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "This game has a clear learning goal and interesting interactions. Why is the third seal still closed?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Look more closely at its intended audience. Who are the players, and what do they already know?"
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The designers seem to have made several assumptions without researching the target group."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And those assumptions may affect difficulty, instructions and accessibility."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then the solution needs to consider the actual users, not only the designers' intentions."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Correct. Choose the most defensible improvement using the evidence you have."
+        }
+      ],
+      "challengeId": "SG-016",
+      "onCorrect": "The third seal releases a silver light. The fragment representing players joins the other two. The outline of the restored Atlas appears above the gate.",
+      "onIncorrect": "The seal remains dim. The Archivist suggests examining user assumptions, research findings and how the design responds to the target audience's needs.",
+      "narrativePurpose": "Apply user-centered design principles to a complex Serious Game scenario."
+    },
+    {
+      "id": "HEAVEN-07",
+      "title": "Trial IV: The Final Judgment",
+      "kind": "challenge_context",
+      "location": "The Sanctuary Gate — Final Seal",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "The fragments are finally together. Why hasn't the gate opened?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Because the final seal asks something more difficult than remembering what makes a good design."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "It wants us to judge one?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Yes. You will be shown a Serious Game with several strengths and weaknesses. Your task is to decide which improvement is best justified."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "I need to consider its purpose, mechanics, players and evaluation evidence."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. A beautifully designed game may still fail its educational goal. A usable game may still fail to demonstrate learning. Every claim needs a reason."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then I'll examine the whole situation before deciding."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "One last answer, Traveler. Make it count."
+        }
+      ],
+      "challengeId": "SG-017",
+      "onCorrect": "The final seal opens. Golden light flows through the Sanctuary Gate as the restored Atlas rises above the island. Across the sky, the vanished bridges begin to reappear.",
+      "onIncorrect": "The final seal remains closed, but the Atlas continues to glow. The Archivist encourages the Traveler to distinguish the game's intended outcome, the user experience and the evidence needed to evaluate learning.",
+      "narrativePurpose": "Assess integrated reasoning across Serious Game purpose, design, user-centered development and evaluation."
+    },
+    {
+      "id": "HEAVEN-08",
+      "title": "The Sanctuary Opens",
+      "kind": "ending",
+      "location": "Heaven's Island — The Eternal Garden",
+      "dialogue": [
+        {
+          "speaker": "The Traveler",
+          "text": "It's opening. The Sanctuary Gate is finally opening."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "And look beyond the clouds."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The bridges! They're returning. I can see Foundations Island, the workshop, and the Hall of Portraits."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "The Atlas is whole again."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So the islands were never supposed to be separate?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Their knowledge was always connected. A game's purpose guides its design. Its design shapes the player's experience. And the players determine whether our assumptions are useful or mistaken."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "The missing bridges were showing us what happens when those connections are forgotten."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Exactly. And by understanding them, you have restored what was lost."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "Then what happens now? Is there another island? Another mystery?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Not today."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "What do you mean?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Look around you. The gardens, the waterfalls, the endless sky. For once, nothing is broken. Nothing needs to be recovered."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "So I can stay?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Of course. You've spent this entire journey searching for a way forward. Perhaps now you deserve a place where you don't have to keep searching."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "And what am I supposed to do here?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Whatever you wish. Explore the gardens, revisit the islands, remember what you've learned. Or simply enjoy the peace."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "No more trials?"
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "No more trials."
+        },
+        {
+          "speaker": "The Traveler",
+          "text": "I think I'd like to stay for a while."
+        },
+        {
+          "speaker": "The Archivist",
+          "text": "Then welcome home, Traveler."
+        }
+      ],
+      "narrativePurpose": "Resolve the mystery of the vanished bridges, reinforce the connection between educational concepts and provide an emotionally satisfying conclusion.",
+      "endingText": "THE ATLAS IS RESTORED. THE BRIDGES HAVE RETURNED. WELCOME TO HEAVEN'S ISLAND.",
+      "sanctuaryReward": {
+        "type": "narrative_unlock_concept",
+        "title": "A Place to Call Home",
+        "description": "Having completed the final trial, the Traveler earns the right to remain in Heaven's Island. The sanctuary is envisioned as a peaceful environment for exploration, reflection and revisiting previous discoveries.",
+        "implementationStatus": "Concept only — no gameplay implementation in P4 scope."
+      }
+    }
+  ],
+  "review": {
+    "storyReviewed": false,
+    "educationalReferencesVerified": false,
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "reviewNotes": "Original final-island narrative. Educational references and final challenge alignment require human review. Free exploration is an optional implementation concept for the wider team."
+  },
+  "educationalSourceContext": [
+    {
+      "file": "01_Introduction_Serious_Games.pdf",
+      "pdfPages": [
+        11,
+        12,
+        25
+      ],
+      "usedFor": "Serious Games, characterizing goals and related terminology."
+    },
+    {
+      "file": "V03_Gamedesign.pdf",
+      "pdfPages": [
+        5,
+        17,
+        26,
+        27,
+        33,
+        42
+      ],
+      "usedFor": "Design elements, game mechanics, challenge-skill balance and feedback."
+    },
+    {
+      "file": "V02_User.pdf",
+      "pdfPages": [
+        5,
+        19,
+        28,
+        31,
+        43
+      ],
+      "usedFor": "Serious Game quality, target-user research, personas and prototype testing."
+    }
+  ]
+}

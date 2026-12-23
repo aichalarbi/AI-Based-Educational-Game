@@ -1,0 +1,45 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-4",
+  "status": "draft",
+  "notesForTeam": "P4 answer rubrics for the optional Heaven's Island final assessment. Correct answers and feedback are stored separately from student-facing challenges. These advanced questions integrate concepts from previous islands. Educational review and team approval are pending.",
+  "rubrics": [
+    {
+      "challengeId": "SG-014",
+      "correctOptionId": "c",
+      "feedbackCorrect": "Correct! This proposal is designed from the beginning as a game with an additional educational goal: developing historical reasoning. Its investigation mechanics require players to examine evidence, make decisions and consider consequences. The other proposals represent the reuse of an entertainment game, gamification of existing activities, or an entertainment-focused design without an integrated historical-reasoning objective.",
+      "feedbackIncorrect": "Consider both the original purpose of the game and how its activities support that purpose. Reusing an entertainment game for education is Serious Gaming, while adding game elements to ordinary tasks is gamification. A Serious Game should be designed with a characterizing goal beyond entertainment, and its gameplay should support that goal.",
+      "misconceptionCode": "INTEGRATED_PURPOSE_VS_GAMIFICATION",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-015",
+      "correctOptionId": "b",
+      "feedbackCorrect": "Correct! The redesign connects the first-aid training objective with meaningful player actions and scoring. Rewarding appropriate decisions supports the serious purpose, explanatory feedback helps learners understand consequences, and adjusting time pressure considers the abilities of beginners. The interactive challenge remains part of the game experience.",
+      "feedbackIncorrect": "A suitable redesign must address more than one problem. Adding reference material or visual improvements alone does not correct a scoring system that rewards unsafe choices. Rewarding correct decisions without considering excessive time pressure also leaves an important difficulty problem unresolved. Look for an approach connecting the learning goal, mechanics, feedback and target audience.",
+      "misconceptionCode": "MECHANICS_FEEDBACK_GOAL_MISALIGNMENT",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-016",
+      "correctOptionId": "d",
+      "feedbackCorrect": "Correct! Positive reactions from experienced volunteers do not establish that the same design suits beginners. Investigating the new target group's difficulties through interviews and observation provides evidence for appropriate changes. Revising explanations and difficulty, followed by testing with beginners, follows a user-centered and iterative approach.",
+      "feedbackIncorrect": "The target audience has changed, and the preliminary observations already reveal important difficulties. A glossary or easier missions might be useful, but choosing these changes without further user research risks overlooking other needs. The strongest approach uses evidence from beginners to guide revisions and then tests whether those revisions work.",
+      "misconceptionCode": "TARGET_AUDIENCE_TRANSFER_AND_ASSUMPTIONS",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-017",
+      "correctOptionId": "a",
+      "feedbackCorrect": "Correct! An enjoyable game is not necessarily an educationally effective one. This plan improves the connection between player decisions, feedback and the cybersecurity-learning goal. It also distinguishes usability testing from evaluating learning by proposing tasks that assess whether players understand or can apply relevant concepts. The resulting evidence provides a stronger basis for judging whether the serious purpose is being achieved.",
+      "feedbackIncorrect": "Enjoyment ratings, mission completion and completion speed can provide information about the player experience, but they do not automatically demonstrate learning. Even the presence of a quiz is insufficient if the team only measures whether players finish it. A stronger evaluation examines understanding or application of the intended concepts while also improving the game experience.",
+      "misconceptionCode": "ENGAGEMENT_VS_LEARNING_EFFECTIVENESS",
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}

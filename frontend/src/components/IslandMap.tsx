@@ -1,26 +1,43 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import './IslandMap.css'
 import ArchivistCharacter from './ArchivistCharacter'
-
-const story = [
-  { speaker: 'THE ARCHIVIST', text: "The bridges have been disappearing one by one. Finding a crossing still intact is unusual." },
-  { speaker: 'THE ARCHIVIST', text: 'The archive is intact, but its records have lost something important: why these games were created.' },
-  { speaker: 'THE ARCHIVIST', text: 'Recover the missing purposes and we may find out who or what is erasing the routes.' },
-]
+import island1Content from '../content/island1'
 
 interface IslandMapProps {
   onBack: () => void
   onComplete: () => void
 }
 
+interface AttemptResult {
+  isCorrect: boolean
+  feedbackMessage: string
+  nextAction: 'continue' | 'review'
+}
+
+type Screen = 'story' | 'lesson' | 'challenge'
+
 function IslandMap({ onBack, onComplete }: IslandMapProps) {
+  const [sceneIndex, setSceneIndex] = useState(0)
   const [dialogueIndex, setDialogueIndex] = useState(0)
+  const [screen, setScreen] = useState<Screen>('story')
+  const [selectedOption, setSelectedOption] = useState('')
+  const [attempt, setAttempt] = useState<AttemptResult | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [speaking, setSpeaking] = useState(false)
   const [mouthOpen, setMouthOpen] = useState(false)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   const speakTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null)
   const wordTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null)
   const fallbackTimerRef = useRef<ReturnType<typeof window.setInterval> | null>(null)
-  const dialogue = story[dialogueIndex]
+  const scene = island1Content.scenes[sceneIndex]
+  const dialogue = scene.dialogue[dialogueIndex]
+  const lesson = scene.lessonId
+    ? island1Content.lessons.find((item) => item.id === scene.lessonId)
+    : undefined
+  const challenge = scene.challengeId
+    ? island1Content.challenges.find((item) => item.id === scene.challengeId)
+    : undefined
 
   const clearMouthTimers = useCallback(() => {
     if (wordTimerRef.current !== null) window.clearTimeout(wordTimerRef.current)
@@ -28,6 +45,14 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     wordTimerRef.current = null
     fallbackTimerRef.current = null
   }, [])
+
+  const stopVoice = () => {
+    utteranceRef.current = null
+    window.speechSynthesis?.cancel()
+    clearMouthTimers()
+    setSpeaking(false)
+    setMouthOpen(false)
+  }
 
   const speak = (index: number) => {
     if (!('speechSynthesis' in window)) return
@@ -38,14 +63,14 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     clearMouthTimers()
     setSpeaking(false)
     setMouthOpen(false)
-    const utterance = new SpeechSynthesisUtterance(story[index].text)
-    const voices = window.speechSynthesis.getVoices()
-    const englishVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('en'))
-    const archivistVoice = englishVoices.find((voice) => /daniel|google uk english male|ryan.*natural/i.test(voice.name))
+    const text = scene.dialogue[index].text
+    const utterance = new SpeechSynthesisUtterance(text)
+    const englishVoices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith('en'))
+    utterance.lang = 'en-GB'
+    utterance.voice = englishVoices.find((voice) => /daniel|google uk english male|ryan.*natural/i.test(voice.name))
       ?? englishVoices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb'))
       ?? englishVoices[0]
-    utterance.lang = 'en-GB'
-    utterance.voice = archivistVoice ?? null
+      ?? null
     utterance.rate = 0.82
     utterance.pitch = 0.72
     utterance.onstart = () => {
@@ -55,7 +80,7 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     }
     utterance.onboundary = (event) => {
       if (utteranceRef.current !== utterance) return
-      const word = story[index].text.slice(event.charIndex).match(/^[\w'-]+/)?.[0]
+      const word = text.slice(event.charIndex).match(/^[\w'-]+/)?.[0]
       if (!word) return
       if (fallbackTimerRef.current !== null) window.clearInterval(fallbackTimerRef.current)
       fallbackTimerRef.current = null
@@ -89,12 +114,65 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     window.speechSynthesis?.cancel()
   }, [clearMouthTimers])
 
-  const continueStory = () => {
-    const nextIndex = dialogueIndex + 1
-    if (nextIndex >= story.length) return
-    setDialogueIndex(nextIndex)
-    speak(nextIndex)
+  const goToNextScene = () => {
+    const nextScene = sceneIndex + 1
+    if (nextScene === island1Content.scenes.length) {
+      onComplete()
+      return
+    }
+    setSceneIndex(nextScene)
+    setDialogueIndex(0)
+    setScreen('story')
+    setSelectedOption('')
+    setAttempt(null)
+    setSubmitError('')
   }
+
+  const continueStory = () => {
+    if (dialogueIndex < scene.dialogue.length - 1) {
+      setDialogueIndex(dialogueIndex + 1)
+    } else if (scene.lessonId) {
+      setScreen('lesson')
+    } else if (scene.challengeId) {
+      setScreen('challenge')
+    } else {
+      goToNextScene()
+    }
+  }
+
+  const submitAnswer = async () => {
+    if (!challenge || !selectedOption || submitting) return
+    setSubmitting(true)
+    setSubmitError('')
+    try {
+      const response = await fetch('http://localhost:8000/api/attempts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challengeId: challenge.id, selectedOptionId: selectedOption }),
+      })
+      const result = await response.json()
+      if (!response.ok) {
+        throw new Error(typeof result.detail === 'string' ? result.detail : 'Your answer could not be checked.')
+      }
+      setAttempt(result as AttemptResult)
+    } catch (error) {
+      setSubmitError(error instanceof TypeError
+        ? 'The answer service is offline. Start the backend, then try again.'
+        : error instanceof Error ? error.message : 'Your answer could not be checked.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const retryAnswer = () => {
+    setSelectedOption('')
+    setAttempt(null)
+    setSubmitError('')
+  }
+
+  const continueLabel = dialogueIndex < scene.dialogue.length - 1
+    ? 'CONTINUE'
+    : scene.lessonId ? 'OPEN LESSON' : scene.challengeId ? 'BEGIN CHALLENGE' : 'NEXT SCENE'
 
   return (
     <main className="adventure-page">
@@ -110,46 +188,33 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
         <p>THE LOST PURPOSE<br /><span>Somewhere, the reason games matter has gone missing.</span></p>
       </section>
 
-      <section className={`world has-island-art${speaking ? ' is-speaking' : ''}`} aria-label="A storybook view of Foundations Island">
-        <div className="world-stars" />
-        <div className="moon" />
-        <div className="cloud cloud-one" /><div className="cloud cloud-two" />
-        <div className="mist mist-one" /><div className="mist mist-two" />
-        <div className="water water-back" /><div className="water water-front" />
-        <div className="island-shadow" />
-        <div className="island-land">
-          <div className="island-side" />
-          <div className="grass-top" />
-          <div className="shore shore-one" /><div className="shore shore-two" />
-        </div>
-        <div className="waterfalls" aria-hidden="true"><i /><i /><i /><b /></div>
-
-        <div className="mountain mountain-back"><i /><b /></div>
-        <div className="mountain mountain-front"><i /><b /></div>
-        <div className="archive-tower"><div className="tower-roof" /><div className="tower-cap" /><div className="tower-body"><span>*</span><i /><i /><i /></div><div className="tower-door" /></div>
-        <div className="archive-sign">ARCHIVE<br />OF LOST RECORDS</div>
-        <div className="tree tree-one"><i /><b /></div><div className="tree tree-two"><i /><b /></div><div className="tree tree-three"><i /><b /></div>
-        <div className="record-stack"><i /><i /><i /><span>?</span></div>
-        <div className="bridge"><i /><i /><i /><i /><i /><b /></div>
-
+      <section className="world has-island-art" aria-label="A storybook view of Foundations Island">
         <ArchivistCharacter mouthOpen={mouthOpen} />
-        <div className="scene-caption"><span>01</span><div><b>THE SILENT BRIDGE</b><small>Archive Entrance | Dusk</small></div></div>
+        <div className="scene-caption"><span>{String(sceneIndex + 1).padStart(2, '0')}</span><div><b>{scene.title.toUpperCase()}</b><small>{scene.location}</small></div></div>
         <div className="scene-hint">A story begins <span>v</span></div>
       </section>
 
-      <section className="story-panel" aria-live="polite">
-        <div className="dialogue-portrait" aria-hidden="true">{dialogue.speaker === 'THE ARCHIVIST' ? 'A' : 'T'}</div>
-        <div className="dialogue-copy"><span>{dialogue.speaker}</span><p>{dialogue.text}</p></div>
-        <button className="voice-button" onClick={() => { if (speaking) { utteranceRef.current = null; window.speechSynthesis.cancel(); clearMouthTimers(); setSpeaking(false); setMouthOpen(false) } else speak(dialogueIndex) }} aria-label={speaking ? 'Stop voice' : 'Play dialogue voice'}>
-          {speaking ? 'STOP VOICE' : 'PLAY VOICE'}
-        </button>
-        {dialogueIndex === story.length - 1 ? (
-          <button className="complete-island-button" onClick={onComplete}>COMPLETE ISLAND <span>&gt;</span></button>
-        ) : (
-          <button className="continue-button" onClick={continueStory} aria-label="Continue dialogue">
-            <span>CONTINUE</span><b>&gt;</b>
-          </button>
-        )}
+      <section className={`story-panel${screen !== 'story' ? ' story-panel-expanded' : ''}`} aria-live="polite">
+        <div className="dialogue-portrait" aria-hidden="true">{screen === 'story' ? (dialogue.speaker.toLowerCase().includes('archivist') ? 'A' : 'T') : screen === 'lesson' ? 'L' : '?'}</div>
+        <div className="dialogue-copy">
+          {screen === 'story' ? <><span>{dialogue.speaker.toUpperCase()}</span><p>{dialogue.text}</p></> : screen === 'lesson' && lesson ? <>
+            <span>{lesson.id} · FIELD NOTES</span><h2>{lesson.title}</h2><p>{lesson.body}</p>
+            {lesson.originalExample && <div className="island1-example"><b>{lesson.originalExample.title}</b><p>{lesson.originalExample.description}</p><strong>{lesson.originalExample.pointToNotice}</strong></div>}
+            {lesson.originalExamples?.map((example) => <div className="island1-example" key={example.label}><b>{example.label}</b><p>{example.description}</p></div>)}
+            <ul>{lesson.keyTakeaways.map((takeaway) => <li key={takeaway}>{takeaway}</li>)}</ul>
+          </> : screen === 'challenge' && challenge ? <>
+            <span>{challenge.id} · RECORD CHALLENGE</span><h2>{challenge.title}</h2><p>{challenge.prompt}</p>
+            <fieldset disabled={attempt !== null || submitting} className="island1-options"><legend>Choose one answer</legend>
+              {challenge.options.map((option) => <label key={option.id} className={selectedOption === option.id ? 'is-selected' : ''}>
+                <input type="radio" name={challenge.id} checked={selectedOption === option.id} onChange={() => setSelectedOption(option.id)} />{option.text}
+              </label>)}
+            </fieldset>
+            {submitError && <p role="alert" className="island1-error">{submitError}</p>}
+            {attempt && <p role="status" className={`island1-feedback${attempt.isCorrect ? ' is-correct' : ''}`}>{attempt.feedbackMessage}</p>}
+          </> : <><span>CONTENT UNAVAILABLE</span><p>The content for this scene could not be found.</p></>}
+        </div>
+        {screen === 'story' && <button className="voice-button" type="button" onClick={() => speaking ? stopVoice() : speak(dialogueIndex)} aria-label={speaking ? 'Stop voice' : 'Play dialogue voice'}>{speaking ? 'STOP VOICE' : 'PLAY VOICE'}</button>}
+        {screen === 'story' ? <button className="continue-button" type="button" onClick={continueStory}><span>{continueLabel}</span><b>&gt;</b></button> : screen === 'lesson' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>RETURN TO STORY <span>&gt;</span></button> : attempt?.nextAction === 'continue' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>CONTINUE STORY <span>&gt;</span></button> : attempt ? <button className="complete-island-button" type="button" onClick={retryAnswer}>TRY AGAIN</button> : <button className="complete-island-button" type="button" disabled={!selectedOption || submitting} onClick={() => void submitAnswer()}>{submitting ? 'CHECKING…' : 'CHECK ANSWER'}</button>}
       </section>
 
       <footer className="adventure-footer"><span>*</span> RESTORE THE RECORDS. FIND THE WAY FORWARD.<span>*</span></footer>

@@ -1,35 +1,34 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import './IslandHub.css'
+import { islands } from '../data/islands'
 
 interface IslandHubProps {
   firstIslandComplete: boolean
+  secondIslandComplete: boolean
+  thirdIslandComplete: boolean
+  fourthIslandComplete: boolean
   onSelectIsland: (id: number) => void
 }
 
-const islandInfo = [
-  { id: 1, title: 'Foundations Island', subtitle: 'The Lost Purpose', detail: 'Restore the archive records and uncover why the bridges are vanishing.', icon: 'I', tone: 'foundations' },
-  { id: 2, title: 'Design Island', subtitle: 'A New Blueprint', detail: 'Discover the ideas behind purposeful game design.', icon: 'II', tone: 'design' },
-  { id: 3, title: 'Island Three', subtitle: 'Next stage of the journey', detail: 'Continue your learning journey.', icon: 'III', tone: 'world' },
-  { id: 4, title: 'The Final Island', subtitle: 'The Atlas of Play', detail: 'Bring your knowledge together for the final challenge.', icon: 'IV', tone: 'final' },
-]
-
-function IslandHub({ firstIslandComplete, onSelectIsland }: IslandHubProps) {
+function IslandHub({ firstIslandComplete, secondIslandComplete, thirdIslandComplete, fourthIslandComplete, onSelectIsland }: IslandHubProps) {
+  const firstIsland = islands[0]
   const [zooming, setZooming] = useState(false)
   const [zoomOrigin, setZoomOrigin] = useState({ left: 0, top: 0, width: 0, height: 0 })
   const zoomTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null)
-  const unlockedThrough = firstIslandComplete ? 2 : 1
+  const firstIslandNode = useRef<HTMLButtonElement>(null)
+  const completed = [firstIslandComplete, secondIslandComplete, thirdIslandComplete, fourthIslandComplete]
 
   useEffect(() => () => {
     if (zoomTimer.current !== null) window.clearTimeout(zoomTimer.current)
   }, [])
 
   const enterIsland = (id: number) => {
-    if (id !== 1) {
+    if (id !== firstIsland.id) {
       onSelectIsland(id)
       return
     }
     if (zooming) return
-    const node = document.querySelector('.hub-island.foundations .island-node')
-    const rect = node?.getBoundingClientRect()
+    const rect = firstIslandNode.current?.getBoundingClientRect()
     if (rect) setZoomOrigin({ left: rect.left, top: rect.top, width: rect.width, height: rect.height })
     setZooming(true)
     zoomTimer.current = window.setTimeout(() => onSelectIsland(id), 850)
@@ -46,7 +45,7 @@ function IslandHub({ firstIslandComplete, onSelectIsland }: IslandHubProps) {
     <main className={`hub-page${zooming ? ' is-zooming' : ''}`} style={zoomStyle}>
       <header className="top-bar">
         <div className="brand"><span className="brand-symbol">*</span><span>KNOWLEDGE ISLANDS</span></div>
-        <div className="player-info"><span>{firstIslandComplete ? 'ISLAND 01 RESTORED' : 'YOUR JOURNEY BEGINS'}</span><span>CHAPTER 01 / 04</span></div>
+        <div className="player-info"><span>{fourthIslandComplete ? 'ALL ISLANDS RESTORED' : thirdIslandComplete ? 'ISLAND 03 RESTORED' : secondIslandComplete ? 'ISLAND 02 RESTORED' : firstIslandComplete ? 'ISLAND 01 RESTORED' : 'YOUR JOURNEY BEGINS'}</span><span>CHAPTER 01 / 04</span></div>
       </header>
 
       <section className="hub-heading">
@@ -57,21 +56,23 @@ function IslandHub({ firstIslandComplete, onSelectIsland }: IslandHubProps) {
 
       <section className="island-journey" aria-label="Island progression">
         <div className="hub-path" aria-hidden="true"><span className={firstIslandComplete ? 'path-progress complete' : 'path-progress'} /></div>
-        {islandInfo.map((island) => {
-          const complete = island.id === 1 && firstIslandComplete
-          const locked = island.id > unlockedThrough
-          const available = !locked
+        {islands.map((island) => {
+          const isFirstIsland = island.id === firstIsland.id
+          const complete = completed[island.id - 1]
+          const locked = false
+          const available = true
           return (
-            <article key={island.id} className={`hub-island ${island.tone} ${locked ? 'is-locked' : ''} ${complete ? 'is-complete' : ''}`}>
+            <article key={island.id} className={`hub-island ${isFirstIsland ? 'foundations' : island.position} ${locked ? 'is-locked' : ''} ${complete ? 'is-complete' : ''}`}>
               <button
                 className="island-node"
+                ref={isFirstIsland ? firstIslandNode : undefined}
                 type="button"
                 disabled={locked}
                 onClick={() => enterIsland(island.id)}
                 aria-label={locked ? `${island.title}, locked` : `${island.title}, ${complete ? 'complete' : 'available'}`}
               >
                 <span className="node-orbit" /><span className="node-art">
-                  {island.id === 1 ? <img src="/images/Enchanted%20Floating%20Library%20at%20Twilight.png" alt="" /> : <><i /><b /><em /></>}
+                  {island.artwork ? <img src={island.artwork} alt="" /> : <><i /><b /><em /></>}
                 </span>
                 <span className="node-number">{island.icon}</span>
                 {locked && <span className="node-lock" aria-hidden="true">LOCKED</span>}
@@ -79,16 +80,16 @@ function IslandHub({ firstIslandComplete, onSelectIsland }: IslandHubProps) {
               </button>
               <div className="hub-card-copy">
                 <span className="hub-island-index">ISLAND 0{island.id} | {complete ? 'RESTORED' : available ? 'AVAILABLE' : 'SEALED'}</span>
-                <h2>{island.title}</h2><h3>{island.subtitle}</h3>
-                <p>{island.detail}</p>
-                {available && <button className="hub-enter" type="button" onClick={() => enterIsland(island.id)}>{island.id === 1 ? 'ENTER ISLAND' : 'PATH OPEN'} <span>&gt;</span></button>}
+                <h2>{island.title}</h2>
+                <p>{island.description}</p>
+                {available && <button className="hub-enter" type="button" onClick={() => enterIsland(island.id)}>{isFirstIsland ? 'ENTER ISLAND' : 'PATH OPEN'} <span>&gt;</span></button>}
               </div>
             </article>
           )
         })}
       </section>
 
-      <footer className="adventure-footer"><span>*</span> {firstIslandComplete ? 'A NEW PATH HAS EMERGED FROM THE FOG.' : 'RESTORE THE FIRST RECORD TO REVEAL THE WAY.'}<span>*</span></footer>
+      <footer className="adventure-footer"><span>*</span> {fourthIslandComplete ? 'THE ATLAS OF PLAY IS RESTORED.' : thirdIslandComplete ? 'THE FINAL TRIAL AWAITS.' : secondIslandComplete ? 'THE HALL OF PORTRAITS IS OPEN.' : firstIslandComplete ? 'A NEW PATH HAS EMERGED FROM THE FOG.' : 'RESTORE THE FIRST RECORD TO REVEAL THE WAY.'}<span>*</span></footer>
     </main>
   )
 }

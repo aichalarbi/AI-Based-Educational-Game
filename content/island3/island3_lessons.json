@@ -1,0 +1,148 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-3",
+  "islandTitle": "User Island — The Forgotten Player",
+  "language": "en",
+  "milestone": "M2",
+  "status": "draft",
+  "notesForTeam": "P4 educational and narrative content only. Frontend and learning-engine implementation belong to the other team members. Lesson and challenge references use unique IDs.",
+  "lessons": [
+    {
+      "id": "LESSON-05",
+      "chapterId": "user",
+      "title": "Clue 1: The Missing Players",
+      "order": 1,
+      "learningObjectiveIds": [
+        "LO-05"
+      ],
+      "estimatedReadingMinutes": 3,
+      "storyContext": {
+        "location": "The Hall of Forgotten Portraits",
+        "discovery": "The Traveler discovers several game records containing detailed designs, but every description of the intended players has been erased.",
+        "archivistIntro": "How strange. We know what these games do, how they work and why they were built. Yet we know nothing about the people expected to play them. A design without its audience is an unfinished answer.",
+        "archivistOutro": "The missing information was never just a name or an age. It was an understanding of what these players needed. If we recover that, perhaps the portraits will begin to make sense."
+      },
+      "body": "User-Centered Design is an approach that places users and their needs at the center of the design process. Instead of assuming what people want, designers collect information about the target group, develop ideas based on those findings, and test solutions with users. In the Empathize stage of Design Thinking, designers seek to understand users, their experiences and the problems they face. Research methods include interviews, focus groups, field studies, diary studies and surveys. During the Define stage, designers bring research findings together, identify common needs and problems, and may create user personas. A persona is a fictional representation of a user group that describes characteristics, goals, wishes and difficulties. Personas help designers remember who they are creating a solution for, but they should be informed by research rather than arbitrary assumptions.",
+      "originalExample": {
+        "title": "The Training Game Without a Player",
+        "description": "A team develops a cybersecurity training game for university students. The designers assume that everyone already understands technical terminology. Interviews with prospective learners reveal that many beginners need explanations of basic concepts and prefer examples from everyday situations. The team creates a fictional beginner persona based on these findings and revises the educational content accordingly.",
+        "pointToNotice": "User research reveals needs that designers might otherwise overlook. A persona summarizes relevant findings and supports more informed design decisions."
+      },
+      "keyTakeaways": [
+        "User-Centered Design starts with understanding the target audience and its needs.",
+        "The Empathize stage uses research to understand users and their problems.",
+        "Interviews, focus groups and field studies are examples of user research methods.",
+        "The Define stage organizes findings and identifies common user needs.",
+        "A user persona represents characteristics, goals and problems of a target group."
+      ],
+      "preparesForChallenges": [
+        "SG-010",
+        "SG-011"
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 15,
+          "topic": "User-centered design thinking and collecting user data"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 19,
+          "topic": "Empathize: understanding and researching the target group"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 21,
+          "topic": "User research methods, including interviews, focus groups and field studies"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 28,
+          "topic": "Define: combining findings and identifying needs"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 31,
+          "topic": "User personas and representing a target group"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 32,
+          "topic": "Benefits of user personas for user-centered decisions"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Source pages identified. Example and dialogue are original. Educational wording and suitability require final P4 review."
+      }
+    },
+    {
+      "id": "LESSON-06",
+      "chapterId": "user",
+      "title": "Clue 2: The Forgotten Balance",
+      "order": 2,
+      "learningObjectiveIds": [
+        "LO-06"
+      ],
+      "estimatedReadingMinutes": 3,
+      "storyContext": {
+        "location": "The Chamber of Balance",
+        "discovery": "Two damaged records describe very different training games. One offers entertaining activities without a clear educational outcome. The other presents useful information but gives players almost nothing meaningful to do.",
+        "archivistIntro": "Two designs, two failures. One remembers how to entertain but has forgotten what it should teach. The other remembers the lesson but has nearly forgotten the game. Neither record tells us whether anyone tested the experience.",
+        "archivistOutro": "A Serious Game cannot be judged by entertainment alone or by educational content alone. We also need evidence that its design serves the intended players."
+      },
+      "body": "Serious Games combine a game experience with an additional serious purpose, such as education or training. When considering their quality, it is useful to distinguish the game part, the serious part and the relationship between them. The game part concerns the experience as a game, while the serious part concerns the intended learning or other serious outcome. A design should consider both instead of treating them as unrelated goals. User-Centered Design also encourages designers to test early ideas rather than relying entirely on assumptions. During the Prototype stage, teams can communicate ideas through sketches, wireframes, mockups and other simple representations. During the Test stage, designers involve members of the intended target audience, observe how they respond and use their feedback to identify improvements. Positive reactions alone do not prove educational effectiveness; the serious goal needs to be considered when evaluating the design.",
+      "originalExample": {
+        "title": "Two Games, One Missing Balance",
+        "description": "Imagine a laboratory-safety game with attractive visuals and entertaining missions, but no meaningful practice of safe decisions. Its game experience may be enjoyable, yet its training purpose is poorly addressed. A second version presents accurate safety information through long text screens without meaningful interaction. Designers create a simple prototype that lets players make safety decisions and receive explanatory feedback. They then test it with the intended audience to identify confusing instructions, frustrating interactions and opportunities for improvement.",
+        "pointToNotice": "A good design should consider both the serious purpose and the player's experience. Testing with real target users provides evidence for improvement, but separate evaluation may still be needed to establish learning outcomes."
+      },
+      "keyTakeaways": [
+        "Serious Game quality involves considering the serious part, the game part and their balance.",
+        "An entertaining experience does not automatically achieve its educational goal.",
+        "Educationally accurate information alone does not guarantee an engaging game.",
+        "Simple prototypes help teams communicate and examine design ideas.",
+        "Testing with the intended audience can reveal problems and guide improvements."
+      ],
+      "preparesForChallenges": [
+        "SG-012",
+        "SG-013"
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 5,
+          "topic": "Quality criteria for Serious Games: serious part, game part and balance"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 37,
+          "topic": "Using simple prototypes to communicate and investigate design ideas"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 38,
+          "topic": "Types of prototypes"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 43,
+          "topic": "Testing with target users and learning from their reactions"
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Source pages identified. Quality discussion summarizes a referenced framework and practical implications; final human verification required. Fictional scenarios and dialogue are original."
+      }
+    }
+  ]
+}

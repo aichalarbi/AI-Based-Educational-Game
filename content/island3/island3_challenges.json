@@ -1,0 +1,228 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-3",
+  "islandTitle": "User Island — The Forgotten Player",
+  "missionTitle": "The Hall of Forgotten Portraits",
+  "language": "en",
+  "milestone": "M2",
+  "status": "draft",
+  "notesForTeam": "P4 educational challenges only. Correct answers and explanatory feedback are stored separately in island3_rubrics.json. Frontend and scoring implementation belong to the other team members. All questions require final educational review.",
+  "learningObjectives": [
+    {
+      "id": "LO-05",
+      "description": "Explain User-Centered Design and apply user research methods and personas to understand the target audience."
+    },
+    {
+      "id": "LO-06",
+      "description": "Recognize the importance of balancing the serious part and game part of a Serious Game and using target-user feedback to improve prototypes."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "SG-010",
+      "chapterId": "user",
+      "conceptId": "LO-05",
+      "activityType": "design_decision",
+      "difficulty": "easy",
+      "title": "Recover the Research Files",
+      "prompt": "A team is creating a cybersecurity learning game for university students. They do not know which topics beginners find confusing. Which approach would best help the team understand the learners' needs during the Empathize stage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assume all university students have the same technical knowledge and design for that assumption."
+        },
+        {
+          "id": "b",
+          "text": "Interview members of the target group about their existing knowledge, difficulties and experiences."
+        },
+        {
+          "id": "c",
+          "text": "Choose the most visually impressive game design before researching the intended audience."
+        },
+        {
+          "id": "d",
+          "text": "Ask only the developers which subjects they personally find difficult."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 19,
+          "topic": "Empathize: understanding the target group through research"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 21,
+          "topic": "User research methods for gaining empathy"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 23,
+          "topic": "Interviews as a method for understanding participants' thoughts"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original cybersecurity scenario based on lecture concepts. Check accuracy, clarity and distractors during human review."
+      },
+      "milestone": "M2",
+      "storySceneId": "USER-03",
+      "lessonId": "LESSON-05"
+    },
+    {
+      "id": "SG-011",
+      "chapterId": "user",
+      "conceptId": "LO-05",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Restore the Forgotten Persona",
+      "prompt": "The Traveler discovers research notes showing that many intended players are beginners, prefer everyday examples and need clear explanations of technical terms. Which approach would create the most useful user persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a fictional character based only on what the game designer personally likes."
+        },
+        {
+          "id": "b",
+          "text": "Describe the technical specifications of the game engine instead of the players."
+        },
+        {
+          "id": "c",
+          "text": "Create a generic character with no goals, difficulties or connection to the target audience."
+        },
+        {
+          "id": "d",
+          "text": "Create a fictional beginner learner whose characteristics, goals and difficulties reflect the research findings."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 28,
+          "topic": "Define stage: combining research findings and identifying needs"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 31,
+          "topic": "User personas as fictional representations of target groups"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 32,
+          "topic": "Benefits of user personas for empathy and decision-making"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original persona scenario. Verify alignment with Empathize and Define stage terminology."
+      },
+      "milestone": "M2",
+      "storySceneId": "USER-04",
+      "lessonId": "LESSON-05"
+    },
+    {
+      "id": "SG-012",
+      "chapterId": "user",
+      "conceptId": "LO-06",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Repair the Unbalanced Game",
+      "prompt": "A laboratory-safety game offers exciting missions and impressive visuals, but players never practice making safe decisions. Which design change would best support the balance between the game part and the serious part?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Introduce interactive safety decisions with meaningful consequences and explanatory feedback, while keeping the missions engaging."
+        },
+        {
+          "id": "b",
+          "text": "Add more animations and visual effects without changing what the players learn or practice."
+        },
+        {
+          "id": "c",
+          "text": "Remove the training objective completely so the designers can focus only on entertainment."
+        },
+        {
+          "id": "d",
+          "text": "Replace all gameplay with a long document and assume that reading it guarantees learning."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 5,
+          "topic": "Serious Game quality: serious part, game part and balance"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original educational design example illustrating a lecture-referenced quality framework. Final human review required."
+      },
+      "milestone": "M2",
+      "storySceneId": "USER-06",
+      "lessonId": "LESSON-06"
+    },
+    {
+      "id": "SG-013",
+      "chapterId": "user",
+      "conceptId": "LO-06",
+      "activityType": "design_decision",
+      "difficulty": "medium",
+      "title": "Complete the Untested Prototype",
+      "prompt": "A design team has created a prototype of its Serious Game, but the intended players have never tried it. What should the team do next to identify usability problems and guide improvements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Release the game immediately because a working prototype guarantees a good user experience."
+        },
+        {
+          "id": "b",
+          "text": "Ask the development team to predict every possible reaction without involving users."
+        },
+        {
+          "id": "c",
+          "text": "Test the prototype with members of the target audience, observe their interactions and use their feedback to improve the design."
+        },
+        {
+          "id": "d",
+          "text": "Ignore user feedback and improve only the game's visual appearance."
+        }
+      ],
+      "sourceReferences": [
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 37,
+          "topic": "Prototype stage: creating simple representations of design ideas"
+        },
+        {
+          "file": "V02_User.pdf",
+          "pdfPage": 43,
+          "topic": "Test stage: involving target users, observing reactions and identifying improvements"
+        }
+      ],
+      "status": "draft",
+      "version": 1,
+      "review": {
+        "sourceVerified": false,
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "reviewNotes": "Original prototype-testing scenario. Source alignment and final educational review pending."
+      },
+      "milestone": "M2",
+      "storySceneId": "USER-07",
+      "lessonId": "LESSON-06"
+    }
+  ]
+}

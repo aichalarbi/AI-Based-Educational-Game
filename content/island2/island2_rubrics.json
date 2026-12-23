@@ -1,0 +1,45 @@
+
+{
+  "datasetVersion": "0.4.0-draft",
+  "islandId": "island-2",
+  "status": "draft",
+  "notesForTeam": "P4 answer rubrics for Design Island. P3 uses these rubrics to evaluate answers and select feedback. Do not expose correctOptionId in student-facing question data. Educational review and team approval are pending.",
+  "rubrics": [
+    {
+      "challengeId": "SG-006",
+      "correctOptionId": "b",
+      "feedbackCorrect": "Correct! The Game Tetrad contains mechanics, aesthetics, story and technology. Serious Games add a fifth element: the characterizing goal. This represents the additional purpose beyond entertainment, such as learning or training.",
+      "feedbackIncorrect": "Think about what makes a Serious Game different from an entertainment-only game. The missing element is not a technical feature or reward system, but the additional purpose the game is designed to achieve.",
+      "misconceptionCode": "PENTAD_VS_FEATURES",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-007",
+      "correctOptionId": "c",
+      "feedbackCorrect": "Correct! Game mechanics describe how players interact with a game. These include actions, rules, abilities and other systems that determine what players can do and how the game responds.",
+      "feedbackIncorrect": "Mechanics are not primarily about graphics, narrative or the game engine. Focus on the actions available to players and the rules that determine the results of those actions.",
+      "misconceptionCode": "MECHANICS_CONFUSION",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-008",
+      "correctOptionId": "a",
+      "feedbackCorrect": "Correct! Challenge difficulty should consider the player's abilities and experience. An appropriate relationship between challenge and skill can help maintain engagement and support flow.",
+      "feedbackIncorrect": "Giving everyone the same difficulty does not account for differences in experience and skills. Challenges that are too simple may become boring, while overly difficult challenges can cause frustration.",
+      "misconceptionCode": "CHALLENGE_SKILL_IMBALANCE",
+      "version": 1,
+      "status": "draft"
+    },
+    {
+      "challengeId": "SG-009",
+      "correctOptionId": "d",
+      "feedbackCorrect": "Correct! Meaningful feedback helps players understand the results of their actions. In an educational game, explaining why a decision was appropriate or inappropriate can also support learning and improvement.",
+      "feedbackIncorrect": "Feedback should help players recognize what happened after an action. Unrelated animations, silence or unexplained score changes may provide little useful information about the player's decision.",
+      "misconceptionCode": "FEEDBACK_VS_REWARD",
+      "version": 1,
+      "status": "draft"
+    }
+  ]
+}
