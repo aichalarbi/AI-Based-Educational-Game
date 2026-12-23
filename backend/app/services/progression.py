@@ -74,21 +74,34 @@ class PlayerProgress:
 
 
 def player_progress(db: Session, player_id: str) -> PlayerProgress:
+    return progress_for_players(db, [player_id])[player_id]
+
+
+def progress_for_players(db: Session, player_ids: List[str]) -> Dict[str, PlayerProgress]:
+    """Progress of many players with two database queries (used by the leaderboard)."""
     missions = db.scalars(select(Mission).order_by(Mission.id)).all()
-    by_mission: Dict[str, MissionProgress] = {
-        mission.id: MissionProgress(
-            mission_id=mission.id, title=mission.title, total_challenges=len(mission.challenges)
+    totals = [(mission.id, mission.title, len(mission.challenges)) for mission in missions]
+    rows: Dict[str, list] = {player_id: [] for player_id in player_ids}
+    if player_ids:
+        attempts = db.execute(
+            select(Attempt.player_id, Attempt.challenge_id, Attempt.is_correct, Challenge.mission_id)
+            .join(Challenge)
+            .where(Attempt.player_id.in_(player_ids))
+            .order_by(Attempt.id)
         )
-        for mission in missions
+        for player_id, challenge_id, is_correct, mission_id in attempts:
+            rows[player_id].append((challenge_id, is_correct, mission_id))
+    return {player_id: _replay(totals, rows[player_id]) for player_id in player_ids}
+
+
+def _replay(totals, attempts) -> PlayerProgress:
+    """Go through one player's attempts in order and add up progress and XP."""
+    by_mission: Dict[str, MissionProgress] = {
+        mission_id: MissionProgress(mission_id=mission_id, title=title, total_challenges=count)
+        for mission_id, title, count in totals
     }
     solved: Set[str] = set()
     had_mistake: Set[str] = set()
-    attempts = db.execute(
-        select(Attempt.challenge_id, Attempt.is_correct, Challenge.mission_id)
-        .join(Challenge)
-        .where(Attempt.player_id == player_id)
-        .order_by(Attempt.id)
-    )
     for challenge_id, is_correct, mission_id in attempts:
         progress = by_mission[mission_id]
         progress.attempts += 1

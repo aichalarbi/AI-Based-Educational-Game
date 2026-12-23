@@ -149,6 +149,25 @@ For an XP bar: `(xp - levelStartXp) / (nextLevelXp - levelStartXp)`.
 - `levelUp`: `true` if this answer reached a new level. Show a level-up message.
 - `stats`: `null` for guests (no token).
 
+## Leaderboard (M2)
+
+### `GET /api/leaderboard?limit=10`
+
+No login needed. `limit`: 1–100 (default 10). Only registered players, never guests.
+Sorted by XP, then by completed missions. Equal scores share a rank (1, 2, 2, 4).
+If a token is sent, `me` is your own entry (also when you are not in the top list).
+
+```json
+{
+  "entries": [
+    {"rank": 1, "username": "Aicha", "xp": 55, "level": 2, "completedMissions": 1},
+    {"rank": 2, "username": "Hatim", "xp": 10, "level": 1, "completedMissions": 0}
+  ],
+  "me": {"rank": 2, "username": "Hatim", "xp": 10, "level": 1, "completedMissions": 0},
+  "totalPlayers": 2
+}
+```
+
 ## `GET /api/missions/{missionId}`
 
 Mission mit ihren Challenges in Reihenfolge – ohne Lösung.

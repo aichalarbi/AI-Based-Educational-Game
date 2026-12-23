@@ -124,6 +124,20 @@ class AttemptResultOut(AttemptOut):
     stats: Optional[LevelOut]  # null for guests (not logged in)
 
 
+class LeaderboardEntry(ApiModel):
+    rank: int  # players with the same XP and completed missions share a rank
+    username: str
+    xp: int
+    level: int
+    completed_missions: int
+
+
+class LeaderboardOut(ApiModel):
+    entries: List[LeaderboardEntry]  # the top players
+    me: Optional[LeaderboardEntry]  # your own entry when logged in, else null
+    total_players: int
+
+
 # --- Content import format (authored by P4, contains the answer key) -------------------
 
 class RubricIn(ApiModel):
