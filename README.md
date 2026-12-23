@@ -12,15 +12,23 @@ npm install
 npm run dev
 ```
 
-In a second terminal, install backend dependencies and start the API:
+In a second terminal, install backend dependencies and start the API. Run these commands from the **repository root** (not from `backend/`), so the backend can find the `learning_engine` package.
+
+Windows (PowerShell):
 
 ```powershell
-cd backend
-..\.venv\Scripts\python.exe -m pip install -r requirements.txt
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
-If the virtual environment is at the repository root, use `..\.venv\Scripts\python.exe` from `backend`. Create it first with `python -m venv .venv` from the repository root if needed.
+macOS / Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt
+.venv/bin/uvicorn backend.app.main:app --reload --port 8000
+```
 
 ## Import challenge content
 

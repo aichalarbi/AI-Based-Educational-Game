@@ -53,10 +53,9 @@ Die Datei enthält nur **Platzhalter**; echte, geprüfte Inhalte liefert P4 im s
 
 ### Bewertung (learning_engine)
 
-Das Backend bewertet nicht selbst, sondern ruft `learning_engine.evaluate_answer()` (P3) auf –
-siehe `app/services/evaluation.py`. Solange P3s Code noch nicht im Branch ist, wird ein klar
-markierter **STUB** (`app/services/_learning_engine_stub.py`) verwendet und beim Start eine
-Warnung geloggt. Nach dem Merge von P3 kann der Stub gelöscht werden.
+Das Backend bewertet nicht selbst, sondern ruft `learning_engine.evaluate_answer()` (P3, Ordner
+`learning_engine/` im Repository-Root) auf – siehe `app/services/evaluation.py`. Deshalb das
+Backend immer aus dem **Repository-Root** starten.
 
 Die SQLite-Datei liegt standardmäßig unter `backend/knowledge_islands.db` (nicht im Git).
 
