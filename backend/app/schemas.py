@@ -81,6 +81,32 @@ class AuthOut(ApiModel):
     player: PlayerOut
 
 
+# --- Progress ------------------------------------------------------------------------------
+
+class MissionSummary(ApiModel):
+    id: str
+    title: str
+    description: str
+    challenge_count: int
+
+
+class MissionProgressOut(ApiModel):
+    mission_id: str
+    title: str
+    total_challenges: int
+    solved_challenge_ids: List[str]
+    attempts: int
+    correct_attempts: int
+    completed: bool
+
+
+class ProgressOut(ApiModel):
+    player: PlayerOut
+    completed_missions: int
+    solved_challenges: int
+    missions: List[MissionProgressOut]
+
+
 # --- Content import format (authored by P4, contains the answer key) -------------------
 
 class RubricIn(ApiModel):

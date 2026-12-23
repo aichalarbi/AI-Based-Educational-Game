@@ -73,6 +73,49 @@ Needs the token. `200` → the `player` object from above. `401` if not logged i
 - `GET /api/missions/{missionId}/attempts` with a token returns only your own attempts.
   Without a token, only guest attempts are shown.
 
+## Progress (M2)
+
+### `GET /api/missions`
+
+All missions (islands), without questions. No login needed.
+
+```json
+[{"id": "foundations-island", "title": "…", "description": "…", "challengeCount": 5}]
+```
+
+Mission ids from `import_island_content`: island 1 = `foundations-island`,
+2 = `design-island`, 3 = `portrait-island`, 4 = `atlas-island`.
+
+### `GET /api/players/me/progress`
+
+Needs the token (`401` without). Progress is **calculated from the saved attempts**, so the
+frontend does not need to save anything extra: just send answers with the token.
+
+- A challenge is **solved** once it was answered correctly.
+- A mission is **completed** when all its challenges are solved.
+
+```json
+{
+  "player": {"id": "9f2c…", "username": "Hatim", "createdAt": "…"},
+  "completedMissions": 1,
+  "solvedChallenges": 6,
+  "missions": [
+    {
+      "missionId": "design-island",
+      "title": "The Architect's Secret",
+      "totalChallenges": 4,
+      "solvedChallengeIds": ["SG-006"],
+      "attempts": 3,
+      "correctAttempts": 1,
+      "completed": false
+    }
+  ]
+}
+```
+
+Frontend idea: use `completed` instead of the `localStorage` keys like
+`design-island-complete`, so progress works on every device after login.
+
 ## `GET /api/missions/{missionId}`
 
 Mission mit ihren Challenges in Reihenfolge – ohne Lösung.
