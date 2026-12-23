@@ -12,6 +12,67 @@ Stand: M1 · Owner: P2 · Basis-URL lokal: `http://localhost:8000/api`
 
 `200` → `{"status": "ok"}`
 
+## Login and player accounts (M2)
+
+*(Written in English so the whole team can use it.)*
+
+A player registers or logs in and gets a **token**. The frontend saves it (e.g. in
+`localStorage`) and sends it with **every** request in this header:
+
+```
+Authorization: Bearer <token>
+```
+
+A token is valid for 30 days or until logout. Without a token the game still works as a
+guest (old behaviour). If a token is sent but wrong or expired, the answer is `401`;
+the frontend should then delete the token and show the login screen.
+
+### `POST /api/auth/register`
+
+Request: `{"username": "Hatim", "password": "secret-pass-1"}`
+
+- `username`: 3–30 characters, only letters, digits, `_` and `-`.
+  Unique, ignoring upper/lower case.
+- `password`: 8–128 characters. Stored only as a salted hash.
+
+Response `201` (the player is logged in right away):
+
+```json
+{
+  "token": "x3Q…",
+  "player": {"id": "9f2c…", "username": "Hatim", "createdAt": "2026-12-23T10:00:00Z"}
+}
+```
+
+| Status | Meaning |
+|--------|---------|
+| 201 | Account created, logged in |
+| 409 | Username already taken |
+| 422 | Username or password does not follow the rules |
+
+### `POST /api/auth/login`
+
+Same request and response as register, status `200`.
+`401` with `{"detail": "Wrong username or password."}` if the login is wrong
+(same message for unknown user and wrong password).
+
+### `POST /api/auth/logout`
+
+Needs the token. `204`, no body. The token stops working.
+
+### `GET /api/auth/me`
+
+Needs the token. `200` → the `player` object from above. `401` if not logged in.
+
+### Login and attempts
+
+- `POST /api/attempts` with a token: the attempt is saved for the logged-in player
+  (`playerId` in the response is the player's id). Do **not** send `playerId` in the body.
+- Without a token: like before (guest). The `playerId` of a registered player cannot be used
+  without its token (`401`); with another player's token it is `403`.
+- `GET /api/missions/{missionId}/attempts` with a token returns only your own attempts.
+  Without a token, only guest attempts are shown.
+
 ## `GET /api/missions/{missionId}`
 
 Mission mit ihren Challenges in Reihenfolge – ohne Lösung.

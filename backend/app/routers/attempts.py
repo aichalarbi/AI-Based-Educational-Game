@@ -1,12 +1,14 @@
 import logging
 from datetime import timezone
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import Attempt, Challenge
+from ..models import Attempt, Challenge, Player
 from ..schemas import AttemptIn, AttemptOut
+from ..services.auth import get_optional_player
 from ..services.evaluation import InvalidOption, InvalidRubric, evaluate_answer
 
 router = APIRouter(prefix="/attempts", tags=["attempts"])
@@ -31,8 +33,29 @@ def to_attempt_out(attempt: Attempt) -> AttemptOut:
     )
 
 
+def resolve_player_id(db: Session, player: Optional[Player], requested: Optional[str]) -> Optional[str]:
+    """Which player an attempt belongs to.
+
+    - Logged in (token sent): always the logged-in player.
+    - Not logged in: the free-text playerId from the body (old behaviour, for guests),
+      but never the id of a registered account - that needs the account's login.
+    """
+    if player is not None:
+        if requested is not None and requested != player.id:
+            raise HTTPException(status_code=403, detail="playerId does not match the logged-in player")
+        return player.id
+    if requested is not None and db.get(Player, requested) is not None:
+        raise HTTPException(status_code=401, detail="Please log in to play as this player.")
+    return requested
+
+
 @router.post("", response_model=AttemptOut, status_code=201)
-def create_attempt(body: AttemptIn, db: Session = Depends(get_db)) -> AttemptOut:
+def create_attempt(
+    body: AttemptIn,
+    db: Session = Depends(get_db),
+    player: Optional[Player] = Depends(get_optional_player),
+) -> AttemptOut:
+    player_id = resolve_player_id(db, player, body.player_id)
     challenge = db.get(Challenge, body.challenge_id)
     if challenge is None:
         raise HTTPException(status_code=404, detail=f"Challenge '{body.challenge_id}' not found")
@@ -50,7 +73,7 @@ def create_attempt(body: AttemptIn, db: Session = Depends(get_db)) -> AttemptOut
 
     attempt = Attempt(
         challenge=challenge,
-        player_id=body.player_id,
+        player_id=player_id,
         selected_option_id=body.selected_option_id,
         is_correct=result["is_correct"],
         feedback_code=result["feedback_code"],

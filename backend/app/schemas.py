@@ -60,6 +60,27 @@ class AttemptOut(ApiModel):
     created_at: datetime
 
 
+# --- Player accounts ---------------------------------------------------------------------
+
+class Credentials(ApiModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # Letters, digits, "_" and "-" only. Case-insensitively unique.
+    username: str = Field(min_length=3, max_length=30, pattern=r"^[A-Za-z0-9_-]+$")
+    password: str = Field(min_length=8, max_length=128)
+
+
+class PlayerOut(ApiModel):
+    id: str
+    username: str
+    created_at: datetime
+
+
+class AuthOut(ApiModel):
+    token: str
+    player: PlayerOut
+
+
 # --- Content import format (authored by P4, contains the answer key) -------------------
 
 class RubricIn(ApiModel):
