@@ -90,6 +90,13 @@ class MissionSummary(ApiModel):
     challenge_count: int
 
 
+class LevelOut(ApiModel):
+    xp: int
+    level: int
+    level_start_xp: int  # XP where the current level started
+    next_level_xp: int  # XP needed for the next level
+
+
 class MissionProgressOut(ApiModel):
     mission_id: str
     title: str
@@ -98,13 +105,23 @@ class MissionProgressOut(ApiModel):
     attempts: int
     correct_attempts: int
     completed: bool
+    xp: int
 
 
 class ProgressOut(ApiModel):
     player: PlayerOut
+    stats: LevelOut
     completed_missions: int
     solved_challenges: int
     missions: List[MissionProgressOut]
+
+
+class AttemptResultOut(AttemptOut):
+    """Response of POST /api/attempts: the attempt plus what it changed for the player."""
+
+    xp_earned: int  # 0 for guests and for already solved challenges
+    level_up: bool
+    stats: Optional[LevelOut]  # null for guests (not logged in)
 
 
 # --- Content import format (authored by P4, contains the answer key) -------------------

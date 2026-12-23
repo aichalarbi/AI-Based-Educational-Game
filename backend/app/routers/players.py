@@ -3,11 +3,16 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import Player
-from ..schemas import MissionProgressOut, PlayerOut, ProgressOut
+from ..schemas import LevelOut, MissionProgressOut, PlayerOut, ProgressOut
 from ..services.auth import get_current_player
-from ..services.progression import player_progress
+from ..services.progression import level_for_xp, player_progress
 
 router = APIRouter(prefix="/players", tags=["players"])
+
+
+def level_out(xp: int) -> LevelOut:
+    level, start, next_level = level_for_xp(xp)
+    return LevelOut(xp=xp, level=level, level_start_xp=start, next_level_xp=next_level)
 
 
 @router.get("/me/progress", response_model=ProgressOut)
@@ -18,6 +23,7 @@ def my_progress(
     progress = player_progress(db, player.id)
     return ProgressOut(
         player=PlayerOut.model_validate(player),
+        stats=level_out(progress.xp),
         completed_missions=progress.completed_missions,
         solved_challenges=progress.solved_challenges,
         missions=[
@@ -29,6 +35,7 @@ def my_progress(
                 attempts=mission.attempts,
                 correct_attempts=mission.correct_attempts,
                 completed=mission.completed,
+                xp=mission.xp,
             )
             for mission in progress.missions
         ],

@@ -51,7 +51,9 @@ def test_new_player_has_no_progress(seeded_client):
         "attempts": 0,
         "correctAttempts": 0,
         "completed": False,
+        "xp": 0,
     }
+    assert body["stats"] == {"xp": 0, "level": 1, "levelStartXp": 0, "nextLevelXp": 50}
 
 
 def test_progress_counts_solved_challenges_once(seeded_client):

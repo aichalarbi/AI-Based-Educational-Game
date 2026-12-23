@@ -7,9 +7,11 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import Attempt, Challenge, Player
-from ..schemas import AttemptIn, AttemptOut
+from ..schemas import AttemptIn, AttemptOut, AttemptResultOut
 from ..services.auth import get_optional_player
 from ..services.evaluation import InvalidOption, InvalidRubric, evaluate_answer
+from ..services.progression import player_progress
+from .players import level_out
 
 router = APIRouter(prefix="/attempts", tags=["attempts"])
 logger = logging.getLogger(__name__)
@@ -49,12 +51,12 @@ def resolve_player_id(db: Session, player: Optional[Player], requested: Optional
     return requested
 
 
-@router.post("", response_model=AttemptOut, status_code=201)
+@router.post("", response_model=AttemptResultOut, status_code=201)
 def create_attempt(
     body: AttemptIn,
     db: Session = Depends(get_db),
     player: Optional[Player] = Depends(get_optional_player),
-) -> AttemptOut:
+) -> AttemptResultOut:
     player_id = resolve_player_id(db, player, body.player_id)
     challenge = db.get(Challenge, body.challenge_id)
     if challenge is None:
@@ -79,6 +81,17 @@ def create_attempt(
         feedback_code=result["feedback_code"],
         next_action=result["next_action"],
     )
+    xp_before = player_progress(db, player.id).xp if player is not None else 0
     db.add(attempt)
     db.commit()
-    return to_attempt_out(attempt)
+
+    base = to_attempt_out(attempt).model_dump()
+    if player is None:  # guests get feedback, but no XP
+        return AttemptResultOut(**base, xp_earned=0, level_up=False, stats=None)
+    stats = level_out(player_progress(db, player.id).xp)
+    return AttemptResultOut(
+        **base,
+        xp_earned=stats.xp - xp_before,
+        level_up=stats.level > level_out(xp_before).level,
+        stats=stats,
+    )

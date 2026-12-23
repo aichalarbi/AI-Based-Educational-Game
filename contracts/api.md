@@ -113,8 +113,41 @@ frontend does not need to save anything extra: just send answers with the token.
 }
 ```
 
+Each mission also has `"xp"`, and the response has `"stats"` (see XP and levels below).
+
 Frontend idea: use `completed` instead of the `localStorage` keys like
 `design-island-complete`, so progress works on every device after login.
+
+## XP and levels (M2)
+
+Only logged-in players get XP. The rules are in `backend/app/services/progression.py`:
+
+| What | XP |
+|------|----|
+| Challenge solved on the first try | +10 |
+| Challenge solved after a mistake | +5 |
+| Already solved challenge answered again | 0 |
+| Mission (island) completed | +20 bonus |
+| Level | every 50 XP = +1 level (level 1 starts at 0 XP) |
+
+The **stats** object (in `/api/players/me/progress` and in `POST /api/attempts`):
+
+```json
+{"xp": 65, "level": 2, "levelStartXp": 50, "nextLevelXp": 100}
+```
+
+For an XP bar: `(xp - levelStartXp) / (nextLevelXp - levelStartXp)`.
+
+**`POST /api/attempts`** now returns three more fields:
+
+```json
+{"…": "same fields as before", "xpEarned": 10, "levelUp": false,
+ "stats": {"xp": 10, "level": 1, "levelStartXp": 0, "nextLevelXp": 50}}
+```
+
+- `xpEarned`: XP from this answer (including the island bonus). Show e.g. "+10 XP".
+- `levelUp`: `true` if this answer reached a new level. Show a level-up message.
+- `stats`: `null` for guests (no token).
 
 ## `GET /api/missions/{missionId}`
 
