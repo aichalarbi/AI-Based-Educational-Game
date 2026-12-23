@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import init_db
-from .routers import attempts, health, missions
+from .routers import attempts, auth, health, leaderboard, missions, players
 
 
 @asynccontextmanager
@@ -28,8 +28,11 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health.router, prefix="/api")
+    app.include_router(auth.router, prefix="/api")
     app.include_router(missions.router, prefix="/api")
     app.include_router(attempts.router, prefix="/api")
+    app.include_router(players.router, prefix="/api")
+    app.include_router(leaderboard.router, prefix="/api")
     return app
 
 

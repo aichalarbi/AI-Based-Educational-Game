@@ -59,3 +59,31 @@ class Attempt(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     challenge: Mapped[Challenge] = relationship()
+
+
+class Player(Base):
+    """A registered player account (login with username + password)."""
+
+    __tablename__ = "players"
+
+    # Random hex id. Stored in Attempt.player_id for attempts made while logged in.
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    username: Mapped[str] = mapped_column(String(30))
+    # Lower-case username, so "Hatim" and "hatim" cannot both be registered.
+    username_key: Mapped[str] = mapped_column(String(30), unique=True, index=True)
+    # Never the plain password, see services/auth.py.
+    password_hash: Mapped[str] = mapped_column(String(300))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class LoginSession(Base):
+    """One login. The client keeps the token, the database only its SHA-256 hash."""
+
+    __tablename__ = "login_sessions"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    player_id: Mapped[str] = mapped_column(ForeignKey("players.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    player: Mapped[Player] = relationship()
