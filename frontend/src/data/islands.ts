@@ -1,8 +1,6 @@
-
 /**
  * Temporary data for our Knowledge Islands map.
- * We can replace these names and descriptions
- * when the team provides the final learning content.
+ * Replace these names and descriptions when the team provides the final learning content.
  */
 
 export type IslandStatus = 'available' | 'locked'
@@ -14,6 +12,7 @@ export interface LearningIsland {
   icon: string
   status: IslandStatus
   position: 'left' | 'right'
+  artwork?: string
 }
 
 export const islands: LearningIsland[] = [
@@ -24,6 +23,7 @@ export const islands: LearningIsland[] = [
     icon: '🌱',
     status: 'available',
     position: 'left',
+    artwork: '/images/Enchanted%20Floating%20Library%20at%20Twilight.png',
   },
   {
     id: 2,

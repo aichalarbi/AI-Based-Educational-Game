@@ -1,0 +1,599 @@
+.adventure-page {
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 18px max(5vw, 24px) 25px;
+  color: #eee8dd;
+  background: radial-gradient(ellipse at 50% 32%, #28324f 0, #151d33 47%, #101726 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.adventure-page:has(.world.has-island-art) {
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.adventure-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: 21px auto 16px;
+}
+
+.adventure-heading h1 {
+  margin: 6px 0 0;
+  color: #f1e8d8;
+  font: 600 clamp(28px, 4vw, 42px) / 1.1 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.7px;
+}
+
+.adventure-heading p {
+  margin: 0 3px 4px 16px;
+  color: #d5be88;
+  text-align: right;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 1.5px;
+}
+
+.adventure-heading p span {
+  color: #9a9dac;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.adventure-page:has(.world.has-island-art) > .top-bar {
+  position: fixed;
+  z-index: 60;
+  top: 14px;
+  right: 0;
+  left: 0;
+  width: min(90%, 1100px);
+  padding: 12px 0;
+}
+
+.adventure-page:has(.world.has-island-art) > .adventure-heading {
+  position: fixed;
+  z-index: 60;
+  top: 77px;
+  right: 0;
+  left: 0;
+  width: min(90%, 1000px);
+  margin: 0 auto;
+  pointer-events: none;
+  text-shadow: 0 2px 12px #080e18;
+}
+
+.adventure-page:has(.world.has-island-art) > .adventure-heading p {
+  color: #e0c88f;
+}
+
+.adventure-page:has(.world.has-island-art) > .adventure-footer {
+  display: none;
+}
+
+.world.has-island-art {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #101726;
+  background-image: linear-gradient(180deg, #0d142633, #0b122655), url('/images/Enchanted%20Floating%20Library%20at%20Twilight.png');
+  background-position: center 54%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: 0 28px 80px #050a13, inset 0 0 100px #08111d99;
+  animation: island-detail-arrive 0.65s cubic-bezier(0.16, 0.76, 0.32, 1) both;
+}
+
+.world.has-island-art::after {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: linear-gradient(90deg, #0b142733, transparent 30% 75%, #0b142744), linear-gradient(0deg, #10172655, transparent 42%);
+  content: '';
+  pointer-events: none;
+}
+
+.world.has-island-art .archivist-character {
+  position: absolute;
+  z-index: 20;
+  right: 7%;
+  bottom: 13%;
+  width: clamp(210px, 29vw, 370px);
+  height: auto;
+  filter: drop-shadow(0 16px 24px #080f1baa);
+  animation: character-reveal 0.7s 0.2s ease-out both, archivist-float 4s 1s ease-in-out infinite;
+}
+
+.archivist-character img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.98) saturate(0.95);
+}
+
+.photo-mouth {
+  position: absolute;
+  top: 10.5%;
+  left: 49.5%;
+  width: 5.8%;
+  height: 1.1%;
+  min-height: 4px;
+  border-radius: 50% 50% 55% 55%;
+  background: #422c35;
+  box-shadow: 0 1px 1px #e9b69b88;
+  transform: scaleY(0.55);
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+
+.photo-mouth i {
+  position: absolute;
+  right: 22%;
+  bottom: 1px;
+  left: 22%;
+  height: 1px;
+  border-radius: 50%;
+  background: #b46e70;
+  opacity: 0.8;
+}
+
+.photo-mouth.is-open {
+  transform: scaleY(1.75);
+}
+
+.scene-caption {
+  position: absolute;
+  z-index: 13;
+  bottom: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #f2e7d4;
+}
+
+.scene-caption > span {
+  color: #d6b66f;
+  font: 20px 'Playfair Display', Georgia, serif;
+}
+
+.scene-caption div {
+  display: grid;
+  gap: 3px;
+}
+
+.scene-caption b {
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+
+.scene-caption small {
+  color: #d3d0ca;
+  font-size: 9px;
+}
+
+.scene-hint {
+  position: absolute;
+  z-index: 13;
+  right: 24px;
+  bottom: 23px;
+  color: #ede2d1;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.scene-hint span {
+  padding-left: 6px;
+  color: #e6c77e;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel {
+  position: fixed;
+  z-index: 60;
+  top: 54%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+  width: min(670px, 82vw);
+  min-height: 142px;
+  margin: 0;
+  padding: 24px 25px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #d5bd8c77;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #172235f2, #111a29f0);
+  box-shadow: 0 18px 55px #070d18aa, inset 0 1px #ffffff12;
+  backdrop-filter: blur(12px);
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-expanded {
+  top: 50%;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: start;
+  width: min(850px, 92vw);
+  max-height: 78dvh;
+  overflow-y: auto;
+}
+
+.story-panel-expanded .dialogue-copy {
+  text-align: left;
+}
+
+.story-panel-expanded .dialogue-copy h2 {
+  margin: 8px 0;
+  color: #f1e8d8;
+  font: 600 clamp(20px, 2.5vw, 29px) / 1.2 'Playfair Display', Georgia, serif;
+}
+
+.story-panel-expanded .dialogue-copy p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.island1-example {
+  margin-top: 13px;
+  padding: 12px;
+  border-left: 2px solid #c8a95f99;
+  background: #0e162866;
+  color: #d3d0ca;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.island1-example b,
+.island1-example strong {
+  color: #e0c88f;
+}
+
+.island1-example p {
+  margin: 5px 0;
+}
+
+.story-panel-expanded .dialogue-copy ul {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #d3d0ca;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.island1-options {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.island1-options legend {
+  margin-bottom: 5px;
+  color: #aaaeb7;
+  font-size: 11px;
+}
+
+.island1-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid #aeb8bf2b;
+  border-radius: 6px;
+  color: #e7e1d8;
+  background: #0e162866;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.island1-options label.is-selected {
+  border-color: #c8a95f99;
+  background: #c8a95f12;
+}
+
+.island1-options input {
+  margin-top: 3px;
+  accent-color: #c8a95f;
+}
+
+.island1-feedback,
+.island1-error {
+  padding: 10px;
+  border: 1px solid #aeb8bf33;
+  border-radius: 5px;
+  background: #0e162866;
+}
+
+.island1-feedback.is-correct {
+  border-color: #9ab28288;
+}
+
+.island1-error {
+  border-color: #bd867588;
+}
+
+.complete-island-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel::after {
+  position: absolute;
+  z-index: -1;
+  top: -10px;
+  right: 14%;
+  width: 19px;
+  height: 19px;
+  transform: rotate(225deg);
+  border-right: 1px solid #d5bd8c77;
+  border-bottom: 1px solid #d5bd8c77;
+  border-radius: 0 0 4px;
+  background: #131d2cf2;
+  content: '';
+}
+
+.dialogue-portrait {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #c7a86c88;
+  border-radius: 50%;
+  color: #e7d5a8;
+  background: radial-gradient(circle at 30% 25%, #6e6970, #303747 75%);
+  font: 20px 'Playfair Display', Georgia, serif;
+}
+
+.adventure-page:has(.world.has-island-art) .dialogue-portrait {
+  justify-self: center;
+}
+
+.dialogue-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.adventure-page:has(.world.has-island-art) .dialogue-copy {
+  text-align: center;
+}
+
+.dialogue-copy span {
+  color: #d3b775;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.dialogue-copy p {
+  margin: 5px 0 0;
+  color: #e7e1d8;
+  font: 14px / 1.5 'Playfair Display', Georgia, serif;
+}
+
+.adventure-page:has(.world.has-island-art) .dialogue-copy p {
+  margin: 8px 0 0;
+  font-size: clamp(14px, 1.35vw, 18px);
+  line-height: 1.55;
+}
+
+.voice-button,
+.continue-button,
+.complete-island-button {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.voice-button {
+  padding: 9px 10px;
+  border: 1px solid #c8a95f55;
+  border-radius: 5px;
+  color: #d5c293;
+  background: #c8a95f0c;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.voice-button:hover {
+  border-color: #c8a95f99;
+  background: #c8a95f1f;
+}
+
+.continue-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 12px;
+  border: 0;
+  color: #d8c18d;
+  background: transparent;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.continue-button b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c8a95f77;
+  border-radius: 50%;
+  font-size: 17px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.continue-button:hover b {
+  transform: translateX(3px);
+  background: #c8a95f22;
+}
+
+.complete-island-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid #c8a95f77;
+  border-radius: 5px;
+  color: #f0dbab;
+  background: #c8a95f1a;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.complete-island-button:hover {
+  background: #c8a95f33;
+}
+
+@keyframes island-detail-arrive {
+  from { opacity: 0.84; transform: scale(1.09); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes archivist-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes character-reveal {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 700px) {
+  .adventure-page:has(.world.has-island-art) > .top-bar {
+    top: 8px;
+    width: 92%;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .adventure-heading {
+    top: 67px;
+    width: 92%;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .adventure-heading p {
+    display: none;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel {
+    top: 60%;
+    bottom: 14px;
+    width: 94%;
+    min-height: 148px;
+    grid-template-columns: 35px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 17px 13px;
+    border-radius: 20px;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel-expanded {
+    top: 12%;
+    bottom: 12px;
+    width: 94%;
+    max-height: none;
+    grid-template-columns: 35px minmax(0, 1fr);
+    align-items: start;
+    overflow-y: auto;
+  }
+
+  .story-panel-expanded .dialogue-copy {
+    grid-column: 2;
+  }
+
+  .story-panel-expanded .dialogue-portrait {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .story-panel-expanded .complete-island-button {
+    grid-column: 2;
+    justify-self: start;
+    white-space: normal;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .dialogue-copy {
+    text-align: left;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .dialogue-copy p {
+    font-size: 13px;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .voice-button {
+    grid-column: 2;
+    justify-self: start;
+    margin: 4px 0 0;
+    padding: 8px 7px;
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .continue-button,
+  .adventure-page:has(.world.has-island-art) > .story-panel .complete-island-button {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .continue-button {
+    gap: 0;
+    padding-left: 2px;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .continue-button span {
+    display: none;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel .complete-island-button {
+    padding: 9px 7px;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .world.has-island-art {
+    background-position: center center;
+  }
+
+  .world.has-island-art .archivist-character {
+    right: 2%;
+    bottom: 20%;
+    width: min(57vw, 270px);
+  }
+
+  .scene-caption {
+    bottom: 15px;
+    left: 14px;
+  }
+
+  .scene-hint {
+    right: 13px;
+    bottom: 18px;
+    font-size: 8px;
+  }
+
+  .adventure-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

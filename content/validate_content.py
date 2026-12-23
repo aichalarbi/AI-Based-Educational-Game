@@ -122,9 +122,7 @@ def check_island(number):
     folder = ROOT / f"island{number}"
     prefix = f"island{number}_"
 
-    lesson_name = prefix + (
-        "lessons.JSON" if number == 1 else "lessons.json"
-    )
+    lesson_name = prefix + "lessons.json"
 
     docs = {
         "lessons": load(folder, lesson_name),

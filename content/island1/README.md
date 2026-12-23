@@ -1,4 +1,4 @@
-
+﻿
 
 ## Overview
 Knowledge Islands is an educational game where players explore floating islands, learn Serious Games concepts, and complete challenges.
@@ -14,7 +14,7 @@ All files are located in `content/`.
 
 | File | Purpose |
 |---|---|
-| `island1_lessons.JSON` | Educational explanations |
+| `island1_lessons.json` | Educational explanations |
 | `island1_story.json` | Story scenes and dialogue |
 | `island1_challenges.json` | Questions and answer options |
 | `island1_rubrics.json` | Correct answers and feedback |
@@ -28,4 +28,5 @@ The files are connected through unique IDs linking story scenes, lessons, questi
 **Backend / Learning Engine:** Handles answer evaluation, feedback selection, and progress tracking.
 
 The content is currently a draft and will be expanded and reviewed.
+
 
