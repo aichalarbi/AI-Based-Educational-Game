@@ -42,6 +42,15 @@ uvicorn backend.app.main:app --reload --port 8000
 
 API-Format: [contracts/api.md](../contracts/api.md).
 
+### Alles auf einmal (Demo)
+
+```sh
+python -m backend.app.seed            # Tabellen anlegen + alle Inseln aus content/ laden
+python -m backend.app.seed --reset    # vorher ALLE Daten löschen (Spieler, Antworten)
+```
+
+Anleitung für die ganze Demo: Abschnitt "How to run the demo" im Haupt-README.
+
 ### Inhalte importieren
 
 ```sh
