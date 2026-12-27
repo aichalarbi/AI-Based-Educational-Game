@@ -15,10 +15,4 @@ export interface IslandExperienceContent {
     originalExamples?: Array<{ label: string; description: string }>
     keyTakeaways: string[]
   }>
-  challenges: Array<{
-    id: string
-    title: string
-    prompt: string
-    options: Array<{ id: string; text: string }>
-  }>
 }

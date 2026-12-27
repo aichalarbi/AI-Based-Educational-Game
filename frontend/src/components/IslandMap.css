@@ -83,7 +83,7 @@
   height: 100vh;
   height: 100dvh;
   background-color: #101726;
-  background-image: linear-gradient(180deg, #0d142633, #0b122655), url('/images/Enchanted%20Floating%20Library%20at%20Twilight.png');
+  background-image: linear-gradient(180deg, #0d14264d, #0b122666), url('/images/Enchanted%20Floating%20Library%20at%20Twilight.png');
   background-position: center 54%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -100,22 +100,40 @@
   pointer-events: none;
 }
 
-.world.has-island-art .archivist-character {
+.world.has-island-art .archivist-character,
+.world.has-island-art .traveler-character {
   position: absolute;
   z-index: 20;
-  right: 7%;
   bottom: 13%;
-  width: clamp(210px, 29vw, 370px);
-  height: auto;
+  width: auto;
+  height: clamp(300px, 65vh, 620px);
   filter: drop-shadow(0 16px 24px #080f1baa);
   animation: character-reveal 0.7s 0.2s ease-out both, archivist-float 4s 1s ease-in-out infinite;
 }
 
+.world.has-island-art .archivist-character {
+  right: 7%;
+  height: clamp(320px, 70vh, 660px);
+}
+
+.world.has-island-art .traveler-character {
+  left: 7%;
+  height: clamp(280px, 61vh, 590px);
+}
+
+.traveler-character img,
 .archivist-character img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
   filter: brightness(0.98) saturate(0.95);
+}
+
+.traveler-character img {
+  transform: scaleX(1.25);
+  transform-origin: center;
 }
 
 .photo-mouth {
@@ -146,6 +164,36 @@
 
 .photo-mouth.is-open {
   transform: scaleY(1.75);
+}
+
+.traveler-mouth {
+  position: absolute;
+  top: 15.2%;
+  left: 49.5%;
+  width: 4.8%;
+  height: 1.5%;
+  min-height: 4px;
+  border: 1px solid #5b313d88;
+  border-radius: 50%;
+  background: #422c35;
+  box-shadow: 0 1px 2px #f4c3a555;
+  transform: scaleY(0.35);
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+
+.traveler-mouth i {
+  position: absolute;
+  right: 18%;
+  bottom: 1px;
+  left: 18%;
+  height: 1px;
+  border-radius: 50%;
+  background: #d38584;
+}
+
+.traveler-mouth.is-open {
+  transform: scaleY(1.5);
 }
 
 .scene-caption {
@@ -215,6 +263,15 @@
   backdrop-filter: blur(12px);
 }
 
+/* Leave the active character clear of the dialogue card. */
+.adventure-page:has(.world.has-island-art) > .story-panel-speaker-traveler {
+  left: 57%;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-speaker-archivist {
+  left: 43%;
+}
+
 .adventure-page:has(.world.has-island-art) > .story-panel-expanded {
   top: 50%;
   grid-template-columns: 42px minmax(0, 1fr) auto;
@@ -222,6 +279,40 @@
   width: min(850px, 92vw);
   max-height: 78dvh;
   overflow-y: auto;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(600px, 84vw);
+  min-height: 0;
+  padding: 30px 34px;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-intro::before,
+.adventure-page:has(.world.has-island-art) > .story-panel-intro::after {
+  display: none;
+}
+
+.island-opening-copy {
+  width: 100%;
+  text-align: center;
+}
+
+.island-opening-copy h1 {
+  margin: 10px 0 0;
+  color: #f1e8d8;
+  font: 600 clamp(26px, 4vw, 38px) / 1.15 'Playfair Display', Georgia, serif;
+}
+
+.island-opening-copy p {
+  color: #d3d0ca;
+}
+
+.island-opening-start {
+  padding: 4px 0 4px 12px;
 }
 
 .story-panel-expanded .dialogue-copy {
@@ -329,17 +420,48 @@
 
 .adventure-page:has(.world.has-island-art) > .story-panel::after {
   position: absolute;
-  z-index: -1;
-  top: -10px;
+  z-index: 2;
+  top: -16px;
   right: 14%;
-  width: 19px;
-  height: 19px;
-  transform: rotate(225deg);
-  border-right: 1px solid #d5bd8c77;
-  border-bottom: 1px solid #d5bd8c77;
-  border-radius: 0 0 4px;
-  background: #131d2cf2;
+  width: 24px;
+  height: 16px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #d5bd8c77;
   content: '';
+  pointer-events: none;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel::before {
+  position: absolute;
+  z-index: 3;
+  top: -13px;
+  right: calc(14% + 3px);
+  width: 18px;
+  height: 13px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #172235f2;
+  content: '';
+  pointer-events: none;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-speaker-archivist::after {
+  right: 14%;
+  left: auto;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-speaker-traveler::after {
+  right: auto;
+  left: 14%;
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-speaker-traveler::before {
+  right: auto;
+  left: calc(14% + 3px);
+}
+
+.adventure-page:has(.world.has-island-art) > .story-panel-expanded::before,
+.adventure-page:has(.world.has-island-art) > .story-panel-expanded::after {
+  display: none;
 }
 
 .dialogue-portrait {
@@ -496,6 +618,13 @@
     border-radius: 20px;
   }
 
+  .adventure-page:has(.world.has-island-art) > .story-panel-speaker-traveler,
+  .adventure-page:has(.world.has-island-art) > .story-panel-speaker-archivist {
+    top: 20%;
+    bottom: auto;
+    left: 50%;
+  }
+
   .adventure-page:has(.world.has-island-art) > .story-panel-expanded {
     top: 12%;
     bottom: 12px;
@@ -504,6 +633,14 @@
     grid-template-columns: 35px minmax(0, 1fr);
     align-items: start;
     overflow-y: auto;
+  }
+
+  .adventure-page:has(.world.has-island-art) > .story-panel-intro {
+    top: 56%;
+    bottom: auto;
+    width: 92%;
+    gap: 10px;
+    padding: 24px 18px;
   }
 
   .story-panel-expanded .dialogue-copy {
@@ -565,10 +702,20 @@
     background-position: center center;
   }
 
-  .world.has-island-art .archivist-character {
-    right: 2%;
+  .world.has-island-art .archivist-character,
+  .world.has-island-art .traveler-character {
     bottom: 20%;
-    width: min(57vw, 270px);
+    height: clamp(220px, 52vh, 400px);
+  }
+
+  .world.has-island-art .archivist-character {
+    height: clamp(230px, 56vh, 430px);
+  }
+
+  .world.has-island-art .archivist-character { right: 2%; }
+  .world.has-island-art .traveler-character {
+    left: 3%;
+    height: clamp(205px, 48vh, 370px);
   }
 
   .scene-caption {

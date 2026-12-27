@@ -7,6 +7,34 @@
   font-family: 'DM Sans', sans-serif;
 }
 
+.hub-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.hub-header-button {
+  padding: 8px 10px;
+  border: 1px solid #bca66c55;
+  border-radius: 4px;
+  color: #d9c590;
+  background: #1a2433;
+  cursor: pointer;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.hub-header-button:hover {
+  border-color: #e1c47b;
+  color: #fff0bf;
+}
+
+.hub-header-actions .player-info {
+  display: none;
+}
+
 .hub-heading {
   max-width: 900px;
   margin: 34px auto 28px;
@@ -289,23 +317,23 @@
   filter: brightness(1.13);
 }
 
-.hub-island.foundations {
+.hub-island.has-artwork {
   grid-column: 1 / -1;
   min-height: 270px;
 }
 
-.foundations .island-node {
+.has-artwork .island-node {
   flex-basis: 52%;
   width: 52%;
   height: 240px;
   border-radius: 9px;
 }
 
-.foundations .node-orbit {
+.has-artwork .node-orbit {
   display: none;
 }
 
-.foundations .node-art {
+.has-artwork .node-art {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -318,12 +346,12 @@
   box-shadow: 0 12px 28px #080f18;
 }
 
-.foundations .node-art::before,
-.foundations .node-art::after {
+.has-artwork .node-art::before,
+.has-artwork .node-art::after {
   display: none;
 }
 
-.foundations .node-art img {
+.has-artwork .node-art img {
   display: block;
   width: 100%;
   height: 100%;
@@ -333,11 +361,11 @@
   transition: filter 0.25s;
 }
 
-.foundations .island-node:hover .node-art img {
+.has-artwork .island-node:hover .node-art img {
   filter: brightness(0.88) saturate(0.95);
 }
 
-.foundations .node-number {
+.has-artwork .node-number {
   bottom: 12px;
   left: 12px;
   width: 31px;
@@ -410,6 +438,22 @@
     padding: 12px 14px 20px;
   }
 
+  .hub-page > .top-bar {
+    height: auto;
+    min-height: 42px;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .hub-header-actions {
+    gap: 6px;
+  }
+
+  .hub-header-button {
+    padding: 7px;
+    font-size: 7px;
+  }
+
   .hub-heading {
     margin: 25px auto 18px;
   }
@@ -447,7 +491,7 @@
     transform: none;
   }
 
-  .hub-island.foundations {
+  .hub-island.has-artwork {
     min-height: 0;
     flex-direction: column;
     align-items: stretch;
@@ -459,13 +503,13 @@
     height: 112px;
   }
 
-  .foundations .island-node {
+  .has-artwork .island-node {
     flex-basis: auto;
     width: 100%;
     height: 210px;
   }
 
-  .foundations .hub-card-copy {
+  .has-artwork .hub-card-copy {
     padding: 2px 6px 6px;
   }
 

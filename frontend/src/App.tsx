@@ -1,12 +1,17 @@
 
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import './App.css'
+import AccountPage from './components/AccountPage'
 import DesignIsland from './components/DesignIsland'
 import IslandHub from './components/IslandHub'
 import IslandMap from './components/IslandMap'
+import LeaderboardPage from './components/LeaderboardPage'
 import { islands } from './data/islands'
 import island3Content from './content/island3'
 import island4Content from './content/island4'
+import { apiFetch, authExpiredEvent, getPlayerProgress, type Player, type PlayerStats } from './api/missions'
+
+type HubPage = 'islands' | 'account' | 'leaderboard'
 
 function App() {
   const firstIsland = islands[0]
@@ -24,25 +29,90 @@ function App() {
     () => localStorage.getItem('atlas-island-complete') === 'true',
   )
   const [activeIsland, setActiveIsland] = useState<number | null>(null)
+  const [hubPage, setHubPage] = useState<HubPage>('islands')
+  const [player, setPlayer] = useState<Player | null>(null)
+  const [stats, setStats] = useState<PlayerStats | null>(null)
+
+  const refreshProgress = useCallback(async () => {
+    if (!localStorage.getItem('knowledge-islands-token')) return
+    try {
+      const progress = await getPlayerProgress()
+      setPlayer(progress.player)
+      setStats(progress.stats)
+      setFirstIslandComplete(Boolean(progress.missions.find((mission) => mission.missionId === 'foundations-island')?.completed))
+      setSecondIslandComplete(Boolean(progress.missions.find((mission) => mission.missionId === 'design-island')?.completed))
+      setThirdIslandComplete(Boolean(progress.missions.find((mission) => mission.missionId === 'portrait-island')?.completed))
+      setFourthIslandComplete(Boolean(progress.missions.find((mission) => mission.missionId === 'atlas-island')?.completed))
+    } catch {
+      // The hub remains usable as a guest if the account service is unavailable.
+    }
+  }, [])
+
+  useEffect(() => {
+    const expireSession = () => {
+      setPlayer(null)
+      setStats(null)
+      setActiveIsland(null)
+      setHubPage('account')
+    }
+    window.addEventListener(authExpiredEvent, expireSession)
+    void Promise.resolve().then(refreshProgress)
+    return () => window.removeEventListener(authExpiredEvent, expireSession)
+  }, [refreshProgress])
 
   const completeFirstIsland = () => {
     localStorage.setItem('foundations-island-complete', 'true')
     setFirstIslandComplete(true)
     setActiveIsland(null)
+    void refreshProgress()
+  }
+
+  const logout = async () => {
+    try {
+      await apiFetch('/auth/logout', { method: 'POST' })
+    } catch {
+      // The local session still needs to end if the backend is offline.
+    }
+    localStorage.removeItem('knowledge-islands-token')
+    setPlayer(null)
+    setStats(null)
+    setHubPage('islands')
+  }
+
+  if (hubPage === 'account' && activeIsland === null) {
+    return <AccountPage
+      player={player}
+      stats={stats}
+      onAuthenticated={(authenticatedPlayer, playerStats) => {
+        setPlayer(authenticatedPlayer)
+        setStats(playerStats)
+        void refreshProgress()
+      }}
+      onLogout={() => void logout()}
+      onGuest={() => setHubPage('islands')}
+    />
+  }
+
+  if (hubPage === 'leaderboard' && activeIsland === null) {
+    return <LeaderboardPage onBack={() => setHubPage('islands')} />
   }
 
   if (activeIsland === firstIsland.id) {
-    return <IslandMap onBack={() => setActiveIsland(null)} onComplete={completeFirstIsland} />
+    return <IslandMap onBack={() => setActiveIsland(null)} onComplete={completeFirstIsland} onStatsChange={setStats} stats={stats} />
   }
 
   if (activeIsland === secondIsland.id) {
     return (
       <DesignIsland
+        key={secondIsland.id}
         onBack={() => setActiveIsland(null)}
+        onStatsChange={setStats}
+        stats={stats}
         onComplete={() => {
           localStorage.setItem('design-island-complete', 'true')
           setSecondIslandComplete(true)
           setActiveIsland(null)
+          void refreshProgress()
         }}
       />
     )
@@ -53,6 +123,7 @@ function App() {
     const islandNumber = isThirdIsland ? 3 : 4
     return (
       <DesignIsland
+        key={islandNumber}
         islandNumber={islandNumber}
         islandTitle={isThirdIsland ? 'THE HALL OF FORGOTTEN PORTRAITS' : 'THE TRIAL OF THE ATLAS'}
         heading={isThirdIsland ? 'The Hall of Forgotten Portraits' : 'The Trial of the Atlas'}
@@ -61,6 +132,8 @@ function App() {
           : 'Face the final trials and restore the Atlas of Play.'}
         content={isThirdIsland ? island3Content : island4Content}
         onBack={() => setActiveIsland(null)}
+        onStatsChange={setStats}
+        stats={stats}
         onComplete={() => {
           if (isThirdIsland) {
             localStorage.setItem('portraits-island-complete', 'true')
@@ -70,6 +143,7 @@ function App() {
             setFourthIslandComplete(true)
           }
           setActiveIsland(null)
+          void refreshProgress()
         }}
       />
     )
@@ -98,6 +172,10 @@ function App() {
       thirdIslandComplete={thirdIslandComplete}
       fourthIslandComplete={fourthIslandComplete}
       onSelectIsland={setActiveIsland}
+      player={player}
+      stats={stats}
+      onOpenAccount={() => setHubPage('account')}
+      onOpenLeaderboard={() => setHubPage('leaderboard')}
     />
   )
 }

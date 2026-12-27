@@ -1,0 +1,256 @@
+.player-page {
+  min-height: 100vh;
+  padding: 18px max(5vw, 24px) 32px;
+  color: #eee8dd;
+  background: radial-gradient(ellipse at 50% 32%, #293348 0, #171f31 48%, #101726 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.player-nav-button,
+.player-secondary {
+  padding: 9px 13px;
+  border: 1px solid #bca66c66;
+  border-radius: 5px;
+  color: #d9c590;
+  background: #1a2433;
+  cursor: pointer;
+  font: 700 9px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+}
+
+.player-card,
+.leaderboard-card {
+  width: min(100%, 560px);
+  margin: clamp(45px, 10vh, 105px) auto 30px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #c8ad6940;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #202a3aeb, #182232f2);
+  box-shadow: 0 20px 55px #070d18aa;
+}
+
+.player-card h1,
+.leaderboard-card h1 {
+  margin: 10px 0;
+  color: #f0e7d8;
+  font: 600 clamp(29px, 5vw, 42px) / 1.1 'Playfair Display', Georgia, serif;
+}
+
+.player-card > p,
+.leaderboard-card > p {
+  color: #adb2bc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 25px 0 20px;
+}
+
+.account-tabs button {
+  padding: 11px 8px;
+  border: 1px solid #9aa2ad2a;
+  border-radius: 4px;
+  color: #9da3ad;
+  background: #111a28;
+  cursor: pointer;
+  font: 700 9px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+}
+
+.account-tabs button.is-active {
+  border-color: #d0b36e88;
+  color: #f0d99f;
+  background: #c4a86219;
+}
+
+.account-form {
+  display: grid;
+  gap: 9px;
+}
+
+.account-form label {
+  margin-top: 8px;
+  color: #d9cda9;
+  font-size: 11px;
+}
+
+.account-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9aa2ad44;
+  border-radius: 4px;
+  outline: 0;
+  color: #f4eee3;
+  background: #101927;
+  font: 14px 'DM Sans', sans-serif;
+}
+
+.account-form input:focus {
+  border-color: #d0b36e;
+  box-shadow: 0 0 0 2px #d0b36e22;
+}
+
+.player-primary {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: 1px solid #e1c47b;
+  border-radius: 4px;
+  color: #1d2531;
+  background: linear-gradient(120deg, #e0c47e, #b99553);
+  cursor: pointer;
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: 1.3px;
+}
+
+.player-primary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.player-secondary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: transparent;
+}
+
+.player-error {
+  color: #f0a8a0 !important;
+}
+
+.xp-summary {
+  margin: 22px 0;
+  color: #d7cba8;
+}
+
+.xp-summary-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+}
+
+.xp-track {
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid #c8ad694a;
+  border-radius: 8px;
+  background: #0c1421;
+}
+
+.xp-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ab8950, #f1d88e);
+  box-shadow: 0 0 12px #e0bf6b66;
+  transition: width 0.35s ease;
+}
+
+.xp-summary small {
+  display: block;
+  margin-top: 6px;
+  color: #8d96a3;
+  font-size: 10px;
+}
+
+.xp-summary-compact {
+  width: 175px;
+  margin: 0;
+}
+
+.xp-summary-compact .xp-summary-labels {
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+
+.xp-summary-compact .xp-track {
+  height: 6px;
+}
+
+.xp-summary-compact small {
+  display: none;
+}
+
+.leaderboard-card {
+  width: min(100%, 820px);
+}
+
+.leaderboard-table-wrap {
+  overflow-x: auto;
+  margin-top: 25px;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #9da3ad20;
+  white-space: nowrap;
+}
+
+.leaderboard-table thead th {
+  color: #c2a969;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.leaderboard-table tbody th {
+  color: #eee8dd;
+  font-weight: 600;
+}
+
+.leaderboard-table tbody td {
+  color: #bdc1c8;
+}
+
+.leaderboard-table tr.is-you {
+  background: #c5a75b13;
+}
+
+.leaderboard-table tr.is-you th,
+.leaderboard-table tr.is-you td {
+  color: #f1d88e;
+}
+
+.leaderboard-total {
+  margin-top: 15px;
+  color: #87909e !important;
+  font-size: 10px !important;
+}
+
+.your-rank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 13px;
+  border: 1px solid #c8ad6940;
+  border-radius: 5px;
+  color: #c6bdab;
+  font-size: 11px;
+}
+
+.your-rank strong {
+  color: #f1d88e;
+}
+
+@media (max-width: 650px) {
+  .player-page { padding: 12px 14px 25px; }
+  .xp-summary-compact { width: 130px; }
+  .leaderboard-table { font-size: 10px; }
+  .leaderboard-table th, .leaderboard-table td { padding: 11px 7px; }
+}

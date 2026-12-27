@@ -13,17 +13,26 @@ npm run dev
 
 Open the local address printed by Vite, usually `http://localhost:5173/`.
 
-## Island 2 backend setup
+## Backend challenge setup
 
-The Island 2 story, lessons, and student-facing challenge options load from `content/island2/` in the frontend. The FastAPI backend is needed only to check answers. From the repository root, install the backend requirements, import the Island 2 content, and start the API:
+Story dialogue and lessons stay in the frontend content files. Student-facing challenge titles, prompts, and options load from the backend API, while answer rubrics remain server-side. From the repository root, install the backend requirements, import each island's challenge content, and start the API:
 
 ```bash
 python -m pip install -r backend/requirements.txt
-python -m backend.app.import_island2
+python -m backend.app.import_island_content 1
+python -m backend.app.import_island_content 2
+python -m backend.app.import_island_content 3
+python -m backend.app.import_island_content 4
 python -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
-Then start the frontend as described above. The first island must be completed to unlock Design Island. If the backend is offline, the story, lessons, and questions still display, but answer checking will wait until the API is available. The frontend does not load answer rubrics. Completing the island stores progress locally and unlocks Island 3.
+Then start the frontend as described above. If the backend is offline or an island mission has not been imported, its challenge screen shows an error; story and lesson screens remain available. The frontend never receives answer rubrics. Completing an island stores unlock progress locally.
+
+## Accounts, XP, and leaderboard
+
+The account page supports login and registration. Guests can keep playing without an account. When signed in, the frontend sends the session token with requests, shows XP and levels, and reads saved progress and leaderboard entries from the API. These screens require the account, progress, and leaderboard endpoints from backend PR #9.
+
+For a deployed backend, set `VITE_API_BASE_URL` in the frontend environment to its API base URL. It defaults to `http://localhost:8000/api` for local development.
 
 Useful project commands:
 
@@ -61,4 +70,4 @@ public/
 
 Vite, TypeScript, and ESLint settings are kept in the root of `frontend/`. Hub metadata lives in `src/data/`; story and lesson content stays outside UI components in `src/content/` and the repository-level `content/` folder.
 
-`backend/app/import_island2.py` maps the Island 2 challenge and rubric files into the backend's student-safe mission API format. Re-run it after Island 2 challenge or rubric content changes.
+`backend/app/import_island_content.py` maps each island's lesson, challenge, and rubric files into the backend's student-safe mission API format. Re-run the import for an island after its lessons, challenges, or rubrics change.
