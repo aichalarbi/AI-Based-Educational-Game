@@ -41,6 +41,7 @@ export const islands: LearningIsland[] = [
     icon: '🏛️',
     status: 'locked',
     position: 'left',
+    artwork: '/images/island3.png',
   },
   {
     id: 4,

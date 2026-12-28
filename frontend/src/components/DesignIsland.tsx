@@ -48,7 +48,7 @@ function DesignIsland({
   description = "Learn how a game's parts work together, then restore the workshop's message.",
   content = { scenes: designIslandScenes, lessons: designIslandLessons },
 }: DesignIslandProps) {
-  const hasIslandArt = islandNumber === 2 || islandNumber === 4
+  const hasIslandArt = islandNumber === 2 || islandNumber === 3 || islandNumber === 4
   const [screen, setScreen] = useState<Screen>(hasIslandArt ? 'intro' : 'story')
   const [showSceneCard, setShowSceneCard] = useState(hasIslandArt)
   const [sceneIndex, setSceneIndex] = useState(0)
@@ -245,7 +245,7 @@ function DesignIsland({
         <div className="player-info"><span>ISLAND {String(islandNumber).padStart(2, '0')} / 04</span><span>{islandTitle}</span></div>
       </header>
 
-      {hasIslandArt && <div className={`design-island-world${islandNumber === 4 ? ' design-island-world-final' : ''}`} aria-label={islandNumber === 4 ? "Heaven's Island sanctuary" : 'Design Island workshop'}>
+      {hasIslandArt && <div className={`design-island-world${islandNumber === 3 ? ' design-island-world-portraits' : ''}${islandNumber === 4 ? ' design-island-world-final' : ''}`} aria-label={islandNumber === 3 ? 'Hall of Forgotten Portraits' : islandNumber === 4 ? "Heaven's Island sanctuary" : 'Design Island workshop'}>
         {screen === 'story' && !showSceneCard && (archivistSpeaking
           ? <ArchivistCharacter mouthOpen={mouthOpen} />
           : <TravelerCharacter mouthOpen={mouthOpen} />)}

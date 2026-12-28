@@ -34,6 +34,10 @@
   background-image: linear-gradient(180deg, #0d142655, #0b122677), url('/images/island4.png');
 }
 
+.design-island-world-portraits {
+  background-image: linear-gradient(180deg, #0d142655, #0b122677), url('/images/island3.png');
+}
+
 .design-island-world::after {
   position: absolute;
   z-index: 2;
