@@ -1,29 +1,42 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './IslandMap.css'
 import ArchivistCharacter from './ArchivistCharacter'
+import TravelerCharacter from './TravelerCharacter'
 import island1Content from '../content/island1'
+import { apiFetch, getMissionChallenges, getPlayerProgress, type MissionChallenge, type PlayerStats } from '../api/missions'
+import { getServerXpReward, getSessionXpAward } from '../xpRewards'
 
 interface IslandMapProps {
   onBack: () => void
   onComplete: () => void
+  onStatsChange: (stats: PlayerStats) => void
+  stats: PlayerStats | null
 }
 
 interface AttemptResult {
   isCorrect: boolean
   feedbackMessage: string
   nextAction: 'continue' | 'review'
+  xpEarned?: number
+  levelUp?: boolean
+  stats?: PlayerStats | null
+  xpSource?: 'server' | 'session'
 }
 
-type Screen = 'story' | 'lesson' | 'challenge'
+type Screen = 'intro' | 'story' | 'lesson' | 'challenge'
 
-function IslandMap({ onBack, onComplete }: IslandMapProps) {
+function IslandMap({ onBack, onComplete, onStatsChange, stats }: IslandMapProps) {
   const [sceneIndex, setSceneIndex] = useState(0)
   const [dialogueIndex, setDialogueIndex] = useState(0)
-  const [screen, setScreen] = useState<Screen>('story')
+  const [screen, setScreen] = useState<Screen>('intro')
   const [selectedOption, setSelectedOption] = useState('')
   const [attempt, setAttempt] = useState<AttemptResult | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const [challenges, setChallenges] = useState<MissionChallenge[]>([])
+  const [challengeLoadError, setChallengeLoadError] = useState('')
+  const [challengesLoading, setChallengesLoading] = useState(true)
+  const [sessionXp, setSessionXp] = useState(() => Number(localStorage.getItem('knowledge-islands-session-xp') ?? 0))
   const [speaking, setSpeaking] = useState(false)
   const [mouthOpen, setMouthOpen] = useState(false)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
@@ -32,12 +45,27 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
   const fallbackTimerRef = useRef<ReturnType<typeof window.setInterval> | null>(null)
   const scene = island1Content.scenes[sceneIndex]
   const dialogue = scene.dialogue[dialogueIndex]
+  const archivistSpeaking = dialogue.speaker.toLowerCase().includes('archivist')
   const lesson = scene.lessonId
     ? island1Content.lessons.find((item) => item.id === scene.lessonId)
     : undefined
   const challenge = scene.challengeId
-    ? island1Content.challenges.find((item) => item.id === scene.challengeId)
+    ? challenges.find((item) => item.id === scene.challengeId)
     : undefined
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void getMissionChallenges('foundations-island', controller.signal)
+      .then(setChallenges)
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setChallengeLoadError(error instanceof Error ? error.message : 'Could not load challenges.')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setChallengesLoading(false)
+      })
+    return () => controller.abort()
+  }, [])
 
   const clearMouthTimers = useCallback(() => {
     if (wordTimerRef.current !== null) window.clearTimeout(wordTimerRef.current)
@@ -64,15 +92,22 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     setSpeaking(false)
     setMouthOpen(false)
     const text = scene.dialogue[index].text
+    const speaker = scene.dialogue[index].speaker.toLowerCase()
+    const isArchivist = speaker.includes('archivist')
     const utterance = new SpeechSynthesisUtterance(text)
     const englishVoices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith('en'))
-    utterance.lang = 'en-GB'
-    utterance.voice = englishVoices.find((voice) => /daniel|google uk english male|ryan.*natural/i.test(voice.name))
+    const archivistVoice = englishVoices.find((voice) => /daniel|google uk english male|ryan.*natural|male/i.test(voice.name))
       ?? englishVoices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb'))
       ?? englishVoices[0]
       ?? null
-    utterance.rate = 0.82
-    utterance.pitch = 0.72
+    const travelerVoice = englishVoices.find((voice) => /samantha|ava|jenny|zira|female|google.*english.*female/i.test(voice.name))
+      ?? englishVoices.find((voice) => voice !== archivistVoice)
+      ?? englishVoices[0]
+      ?? null
+    utterance.voice = isArchivist ? archivistVoice : travelerVoice
+    utterance.lang = utterance.voice?.lang ?? (isArchivist ? 'en-GB' : 'en-US')
+    utterance.rate = isArchivist ? 0.82 : 0.98
+    utterance.pitch = isArchivist ? 0.72 : 1.18
     utterance.onstart = () => {
       if (utteranceRef.current !== utterance) return
       setSpeaking(true)
@@ -80,7 +115,7 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     }
     utterance.onboundary = (event) => {
       if (utteranceRef.current !== utterance) return
-      const word = text.slice(event.charIndex).match(/^[\w'-]+/)?.[0]
+      const word = text.slice(event.charIndex).match(/[\w'-]+/)?.[0]
       if (!word) return
       if (fallbackTimerRef.current !== null) window.clearInterval(fallbackTimerRef.current)
       fallbackTimerRef.current = null
@@ -129,6 +164,7 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
   }
 
   const continueStory = () => {
+    stopVoice()
     if (dialogueIndex < scene.dialogue.length - 1) {
       setDialogueIndex(dialogueIndex + 1)
     } else if (scene.lessonId) {
@@ -145,7 +181,7 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
     setSubmitting(true)
     setSubmitError('')
     try {
-      const response = await fetch('http://localhost:8000/api/attempts', {
+      const response = await apiFetch('/attempts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ challengeId: challenge.id, selectedOptionId: selectedOption }),
@@ -154,7 +190,33 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
       if (!response.ok) {
         throw new Error(typeof result.detail === 'string' ? result.detail : 'Your answer could not be checked.')
       }
-      setAttempt(result as AttemptResult)
+      let attemptResult = result as AttemptResult
+      if (attemptResult.xpEarned !== undefined) attemptResult = { ...attemptResult, xpSource: 'server' }
+      if (attemptResult.stats) {
+        onStatsChange(attemptResult.stats)
+        if (attemptResult.isCorrect && attemptResult.xpEarned === undefined && stats) {
+          const earned = getServerXpReward(undefined, stats.xp, attemptResult.stats.xp)
+          if (earned !== undefined) attemptResult = { ...attemptResult, xpEarned: earned, xpSource: 'server' }
+        }
+      } else if (attemptResult.isCorrect && localStorage.getItem('knowledge-islands-token')) {
+        try {
+          const progress = await getPlayerProgress()
+          const earned = getServerXpReward(undefined, stats?.xp, progress.stats.xp)
+          onStatsChange(progress.stats)
+          if (attemptResult.xpEarned === undefined && earned !== undefined) {
+            attemptResult = { ...attemptResult, xpEarned: earned, xpSource: 'server' }
+          }
+        } catch {
+          // Keep the correct-answer feedback if progress cannot be refreshed.
+        }
+      }
+      if (attemptResult.isCorrect && attemptResult.xpEarned === undefined) {
+        const reward = getSessionXpAward(Number(localStorage.getItem('knowledge-islands-session-xp') ?? 0))
+        localStorage.setItem('knowledge-islands-session-xp', String(reward.total))
+        setSessionXp(reward.total)
+        attemptResult = { ...attemptResult, xpEarned: reward.earned, xpSource: 'session' }
+      }
+      setAttempt(attemptResult)
     } catch (error) {
       setSubmitError(error instanceof TypeError
         ? 'The answer service is offline. Start the backend, then try again.'
@@ -183,19 +245,26 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
         <div className="player-info"><span>0 SHARDS</span><span>CHAPTER 01 / 04</span></div>
       </header>
 
-      <section className="adventure-heading">
-        <div><span className="eyebrow">THE ATLAS OF PLAY | FIRST VOYAGE</span><h1>Foundations Island</h1></div>
-        <p>THE LOST PURPOSE<br /><span>Somewhere, the reason games matter has gone missing.</span></p>
-      </section>
-
       <section className="world has-island-art" aria-label="A storybook view of Foundations Island">
-        <ArchivistCharacter mouthOpen={mouthOpen} />
-        <div className="scene-caption"><span>{String(sceneIndex + 1).padStart(2, '0')}</span><div><b>{scene.title.toUpperCase()}</b><small>{scene.location}</small></div></div>
-        <div className="scene-hint">A story begins <span>v</span></div>
+        {screen === 'story' && (archivistSpeaking
+          ? <ArchivistCharacter mouthOpen={mouthOpen} />
+          : <TravelerCharacter mouthOpen={mouthOpen} />)}
+        {screen !== 'intro' && <div className="scene-caption"><span>{String(sceneIndex + 1).padStart(2, '0')}</span><div><b>{scene.title.toUpperCase()}</b><small>{scene.location}</small></div></div>}
+        {screen !== 'intro' && <div className="scene-hint">A story begins <span>v</span></div>}
       </section>
 
-      <section className={`story-panel${screen !== 'story' ? ' story-panel-expanded' : ''}`} aria-live="polite">
-        <div className="dialogue-portrait" aria-hidden="true">{screen === 'story' ? (dialogue.speaker.toLowerCase().includes('archivist') ? 'A' : 'T') : screen === 'lesson' ? 'L' : '?'}</div>
+      <section className={`story-panel${screen === 'intro' ? ' story-panel-intro' : screen === 'story' ? archivistSpeaking ? ' story-panel-speaker-archivist' : ' story-panel-speaker-traveler' : ' story-panel-expanded'}`} aria-live="polite">
+        {screen === 'intro' ? <>
+          <div className="dialogue-copy island-opening-copy">
+            <span>FOUNDATIONS ISLAND · FIRST VOYAGE</span>
+            <h1>The Lost Purpose</h1>
+            <p>Somewhere, the reason games matter has gone missing.</p>
+          </div>
+          <button className="continue-button island-opening-start" type="button" onClick={() => setScreen('story')}>
+            <span>BEGIN THE STORY</span><b aria-hidden="true">&gt;</b>
+          </button>
+        </> : <>
+        <div className="dialogue-portrait" aria-hidden="true">{screen === 'story' ? (archivistSpeaking ? 'A' : 'T') : screen === 'lesson' ? 'L' : '?'}</div>
         <div className="dialogue-copy">
           {screen === 'story' ? <><span>{dialogue.speaker.toUpperCase()}</span><p>{dialogue.text}</p></> : screen === 'lesson' && lesson ? <>
             <span>{lesson.id} · FIELD NOTES</span><h2>{lesson.title}</h2><p>{lesson.body}</p>
@@ -210,11 +279,19 @@ function IslandMap({ onBack, onComplete }: IslandMapProps) {
               </label>)}
             </fieldset>
             {submitError && <p role="alert" className="island1-error">{submitError}</p>}
-            {attempt && <p role="status" className={`island1-feedback${attempt.isCorrect ? ' is-correct' : ''}`}>{attempt.feedbackMessage}</p>}
-          </> : <><span>CONTENT UNAVAILABLE</span><p>The content for this scene could not be found.</p></>}
+            {attempt && <p role="status" className={`island1-feedback${attempt.isCorrect ? ' is-correct' : ''}`}>{attempt.isCorrect && attempt.xpEarned !== undefined ? `Correct! You earned ${attempt.xpEarned} XP${attempt.xpSource === 'session' ? ' this session.' : '.'}` : attempt.feedbackMessage}</p>}
+            {attempt?.isCorrect && attempt.xpSource === 'session' && <p className="xp-earned">Session XP: {sessionXp}</p>}
+            {attempt?.isCorrect && attempt.xpSource === 'server' && stats && <p className="xp-earned">Total XP: {stats.xp} · Level {stats.level}</p>}
+            {attempt?.levelUp && <p className="level-up-message" role="status">A new level has been reached: Level {attempt.stats?.level}!</p>}
+          </> : screen === 'challenge' && challengesLoading ? <><span>LOADING CHALLENGE</span><p>Fetching this challenge from the library…</p></>
+            : screen === 'challenge' && challengeLoadError ? <><span>CHALLENGES UNAVAILABLE</span><p>{challengeLoadError}</p></>
+              : screen === 'lesson' ? <><span>LESSON NOT FOUND</span><p>This scene refers to a lesson that could not be found.</p></>
+                : screen === 'challenge' ? <><span>CHALLENGE NOT FOUND</span><p>This scene refers to a challenge that is missing from the mission.</p></>
+                  : <><span>CONTENT UNAVAILABLE</span><p>The content for this scene could not be found.</p></>}
         </div>
         {screen === 'story' && <button className="voice-button" type="button" onClick={() => speaking ? stopVoice() : speak(dialogueIndex)} aria-label={speaking ? 'Stop voice' : 'Play dialogue voice'}>{speaking ? 'STOP VOICE' : 'PLAY VOICE'}</button>}
-        {screen === 'story' ? <button className="continue-button" type="button" onClick={continueStory}><span>{continueLabel}</span><b>&gt;</b></button> : screen === 'lesson' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>RETURN TO STORY <span>&gt;</span></button> : attempt?.nextAction === 'continue' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>CONTINUE STORY <span>&gt;</span></button> : attempt ? <button className="complete-island-button" type="button" onClick={retryAnswer}>TRY AGAIN</button> : <button className="complete-island-button" type="button" disabled={!selectedOption || submitting} onClick={() => void submitAnswer()}>{submitting ? 'CHECKING…' : 'CHECK ANSWER'}</button>}
+        {screen === 'story' ? <button className="continue-button" type="button" onClick={continueStory}><span>{continueLabel}</span><b>&gt;</b></button> : screen === 'lesson' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>RETURN TO STORY <span>&gt;</span></button> : !challenge ? null : attempt?.nextAction === 'continue' ? <button className="complete-island-button" type="button" onClick={goToNextScene}>CONTINUE STORY <span>&gt;</span></button> : attempt ? <button className="complete-island-button" type="button" onClick={retryAnswer}>TRY AGAIN</button> : <button className="complete-island-button" type="button" disabled={!selectedOption || submitting} onClick={() => void submitAnswer()}>{submitting ? 'CHECKING…' : 'CHECK ANSWER'}</button>}
+        </>}
       </section>
 
       <footer className="adventure-footer"><span>*</span> RESTORE THE RECORDS. FIND THE WAY FORWARD.<span>*</span></footer>

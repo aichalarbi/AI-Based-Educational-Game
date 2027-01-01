@@ -1,16 +1,22 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import './IslandHub.css'
 import { islands } from '../data/islands'
+import type { Player, PlayerStats } from '../api/missions'
+import XpBar from './XpBar'
 
 interface IslandHubProps {
   firstIslandComplete: boolean
   secondIslandComplete: boolean
   thirdIslandComplete: boolean
   fourthIslandComplete: boolean
+  player: Player | null
+  stats: PlayerStats | null
   onSelectIsland: (id: number) => void
+  onOpenAccount: () => void
+  onOpenLeaderboard: () => void
 }
 
-function IslandHub({ firstIslandComplete, secondIslandComplete, thirdIslandComplete, fourthIslandComplete, onSelectIsland }: IslandHubProps) {
+function IslandHub({ firstIslandComplete, secondIslandComplete, thirdIslandComplete, fourthIslandComplete, player, stats, onSelectIsland, onOpenAccount, onOpenLeaderboard }: IslandHubProps) {
   const firstIsland = islands[0]
   const [zooming, setZooming] = useState(false)
   const [zoomOrigin, setZoomOrigin] = useState({ left: 0, top: 0, width: 0, height: 0 })
@@ -45,7 +51,12 @@ function IslandHub({ firstIslandComplete, secondIslandComplete, thirdIslandCompl
     <main className={`hub-page${zooming ? ' is-zooming' : ''}`} style={zoomStyle}>
       <header className="top-bar">
         <div className="brand"><span className="brand-symbol">*</span><span>KNOWLEDGE ISLANDS</span></div>
-        <div className="player-info"><span>{fourthIslandComplete ? 'ALL ISLANDS RESTORED' : thirdIslandComplete ? 'ISLAND 03 RESTORED' : secondIslandComplete ? 'ISLAND 02 RESTORED' : firstIslandComplete ? 'ISLAND 01 RESTORED' : 'YOUR JOURNEY BEGINS'}</span><span>CHAPTER 01 / 04</span></div>
+        <div className="hub-header-actions">
+          {player && stats && <XpBar stats={stats} compact />}
+          <button type="button" className="hub-header-button" onClick={onOpenLeaderboard}>LEADERBOARD</button>
+          <button type="button" className="hub-header-button" onClick={onOpenAccount}>{player ? player.username.toUpperCase() : 'LOG IN'}</button>
+          <div className="player-info"><span>{fourthIslandComplete ? 'ALL ISLANDS RESTORED' : thirdIslandComplete ? 'ISLAND 03 RESTORED' : secondIslandComplete ? 'ISLAND 02 RESTORED' : firstIslandComplete ? 'ISLAND 01 RESTORED' : 'YOUR JOURNEY BEGINS'}</span><span>CHAPTER 01 / 04</span></div>
+        </div>
       </header>
 
       <section className="hub-heading">
@@ -62,7 +73,7 @@ function IslandHub({ firstIslandComplete, secondIslandComplete, thirdIslandCompl
           const locked = false
           const available = true
           return (
-            <article key={island.id} className={`hub-island ${isFirstIsland ? 'foundations' : island.position} ${locked ? 'is-locked' : ''} ${complete ? 'is-complete' : ''}`}>
+            <article key={island.id} className={`hub-island ${island.artwork ? 'has-artwork' : island.position} ${isFirstIsland ? 'foundations' : ''} ${locked ? 'is-locked' : ''} ${complete ? 'is-complete' : ''}`}>
               <button
                 className="island-node"
                 ref={isFirstIsland ? firstIslandNode : undefined}

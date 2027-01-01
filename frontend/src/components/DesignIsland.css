@@ -6,6 +6,161 @@
   font-family: 'DM Sans', sans-serif;
 }
 
+.design-island-page:has(.design-island-world) {
+  min-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  background: #101726;
+}
+
+.design-island-page:has(.design-island-world) > .top-bar {
+  position: fixed;
+  z-index: 50;
+  top: 14px;
+  right: 5%;
+  left: 5%;
+}
+
+.design-island-world {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0d142655, #0b122677), url('/images/island2.png') center 54% / cover no-repeat;
+  box-shadow: inset 0 0 100px #08111d99;
+}
+
+.design-island-world-final {
+  background-image: linear-gradient(180deg, #0d142655, #0b122677), url('/images/island4.png');
+}
+
+.design-island-world-portraits {
+  background-image: linear-gradient(180deg, #0d142655, #0b122677), url('/images/island3.png');
+}
+
+.design-island-world::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, #0b142733, transparent 30% 75%, #0b142744), linear-gradient(0deg, #10172655, transparent 42%);
+  content: '';
+  pointer-events: none;
+}
+
+.design-island-world .archivist-character,
+.design-island-world .traveler-character {
+  position: absolute;
+  z-index: 3;
+  bottom: 13%;
+  height: clamp(300px, 65vh, 620px);
+  filter: drop-shadow(0 16px 24px #080f1baa);
+}
+
+.design-island-world .archivist-character {
+  right: 7%;
+  height: clamp(320px, 70vh, 660px);
+}
+.design-island-world .traveler-character {
+  left: 7%;
+  height: clamp(280px, 61vh, 590px);
+}
+.design-island-world .archivist-character img,
+.design-island-world .traveler-character img { height: 100%; }
+
+.design-island-page:has(.design-island-world) > .design-panel {
+  position: fixed;
+  z-index: 20;
+  top: 54%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border-color: #d5bd8c77;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #172235f2, #111a29f0);
+  box-shadow: 0 18px 55px #070d18aa, inset 0 1px #ffffff12;
+  backdrop-filter: blur(12px);
+}
+
+.design-opening {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(600px, 84vw);
+  text-align: center;
+}
+
+.design-opening h1 {
+  margin: 0;
+  color: #f1e8d8;
+  font: 600 clamp(26px, 4vw, 38px) / 1.15 'Playfair Display', Georgia, serif;
+}
+
+.design-opening > p { color: #d3d0ca; line-height: 1.6; }
+.design-panel.scene-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(600px, 84vw);
+  text-align: center;
+}
+.scene-card h2 {
+  margin: 4px 0;
+}
+.scene-card > p {
+  margin: 0 0 8px;
+  color: #a9acb6;
+  font-size: 13px;
+}
+.design-panel.story-panel-design { width: min(670px, 82vw); }
+.design-island-page:has(.design-island-world) > .design-panel.design-speaker-traveler { left: 57%; }
+.design-island-page:has(.design-island-world) > .design-panel.design-speaker-archivist { left: 43%; }
+.design-island-page:has(.design-island-world) > .lesson-panel,
+.design-island-page:has(.design-island-world) > .challenge-panel,
+.design-island-page:has(.design-island-world) > .design-error {
+  top: 52%;
+  max-height: 82dvh;
+  overflow-y: auto;
+}
+.design-speaker-archivist::after,
+.design-speaker-traveler::after {
+  position: absolute;
+  top: -16px;
+  width: 24px;
+  height: 16px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #d5bd8c77;
+  content: '';
+}
+.design-speaker-archivist::before,
+.design-speaker-traveler::before {
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  width: 18px;
+  height: 13px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #172235f2;
+  content: '';
+}
+.design-speaker-archivist::before,
+.design-speaker-archivist::after { right: 14%; }
+.design-speaker-traveler::before,
+.design-speaker-traveler::after { left: 14%; }
+.design-speaker-archivist::before { right: calc(14% + 3px); }
+.design-speaker-traveler::before { left: calc(14% + 3px); }
+
+.design-voice {
+  margin-right: 12px;
+  padding: 9px 10px;
+  border: 1px solid #c8a95f55;
+  border-radius: 5px;
+  color: #d5c293;
+  background: #c8a95f0c;
+  cursor: pointer;
+  font: 700 8px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+}
+
 .design-heading {
   max-width: 860px;
   margin: 34px auto 24px;
@@ -230,6 +385,49 @@
   .design-island-page {
     padding: 12px 14px 20px;
   }
+
+  .design-island-page:has(.design-island-world) > .top-bar {
+    top: 8px;
+    right: 4%;
+    left: 4%;
+  }
+
+  .design-island-world { background-position: center center; }
+  .design-island-world .archivist-character,
+  .design-island-world .traveler-character {
+    bottom: 20%;
+    height: clamp(220px, 52vh, 400px);
+  }
+  .design-island-world .archivist-character { right: 2%; }
+  .design-island-world .archivist-character { height: clamp(230px, 56vh, 430px); }
+  .design-island-world .traveler-character {
+    left: 3%;
+    height: clamp(205px, 48vh, 370px);
+  }
+
+  .design-island-page:has(.design-island-world) > .design-panel {
+    top: 60%;
+    width: 94%;
+    padding: 18px 15px;
+  }
+  .design-island-page:has(.design-island-world) > .design-opening {
+    top: 56%;
+    width: 92%;
+    padding: 24px 18px;
+  }
+  .design-island-page:has(.design-island-world) > .scene-card {
+    top: 54%;
+    width: 92%;
+  }
+  .design-panel.story-panel-design { width: 94%; }
+  .design-island-page:has(.design-island-world) > .design-panel.design-speaker-traveler,
+  .design-island-page:has(.design-island-world) > .design-panel.design-speaker-archivist {
+    top: 20%;
+    left: 50%;
+  }
+  .design-dialogue { min-height: 125px; padding: 18px 0; }
+  .design-dialogue p { font-size: 15px; }
+  .design-voice { margin-right: 5px; }
 
   .design-heading {
     margin: 26px auto 18px;

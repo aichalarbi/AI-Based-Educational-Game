@@ -80,6 +80,30 @@ main {
   color: #b79c62;
 }
 
+.xp-earned,
+.level-up-message {
+  margin: 8px 0 0;
+  color: #e8cf84;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level-up-message {
+  color: #f0ad79;
+}
+
+.xp-earned,
+.level-up-message {
+  margin: 8px 0 0;
+  color: #e8cf84;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level-up-message {
+  color: #f0ad79;
+}
+
 .back-to-map {
   padding: 0;
   border: 0;
